@@ -1,3 +1,10 @@
+## [2.11.1](https://github.com/masmuss/pictogrammer/compare/v2.11.0...v2.11.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **content:** correct beginner post title grammar ([c35eae6](https://github.com/masmuss/pictogrammer/commit/c35eae684c81076aff78d9aef5b6c3f7dd9a1e6f))
+
 # [2.11.0](https://github.com/masmuss/pictogrammer/compare/v2.10.1...v2.11.0) (2026-11-26)
 
 
