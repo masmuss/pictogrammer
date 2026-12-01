@@ -72,14 +72,14 @@ test.describe("Blog Post Details", () => {
 		await page.goto("/blog");
 
 		const externalPostLink = page.getByRole("link", {
-			name: /I Miss Being an Beginner/,
+			name: /I Miss Being a Beginner/,
 		});
 		await expect(externalPostLink).toHaveAttribute(
 			"href",
 			"https://mkhoirul.substack.com/p/i-miss-being-an-beginner?r=6a8zq1",
 		);
 		await expect(externalPostLink).toHaveAccessibleName(
-			/I Miss Being an Beginner.*External post/,
+			/I Miss Being a Beginner.*External post/,
 		);
 		await expect(externalPostLink.locator("svg")).toHaveAttribute(
 			"aria-hidden",
@@ -91,7 +91,7 @@ test.describe("Blog Post Details", () => {
 		request,
 	}) => {
 		const response = await request.get(
-			"/blog/reflections/i-miss-being-an-beginner",
+			"/blog/reflections/i-miss-being-a-beginner",
 		);
 		const html = await response.text();
 
