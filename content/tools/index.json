@@ -88,19 +88,23 @@
 		"tools": [
 			{
 				"name": "MacBook Air M1",
-				"description": "13.3\", with 8GB RAM and 500GB storage (2020)"
+				"description": "Primary daily driver laptop",
+				"spec": "13.3\" · 8GB RAM · 500GB SSD (2020)"
 			},
 			{
 				"name": "Lenovo L15 Mobile Monitor",
-				"description": "Portable 15.6\" USB-C second screen"
+				"description": "Portable USB-C second screen",
+				"spec": "15.6\" FHD IPS · 60Hz · USB-C"
 			},
 			{
 				"name": "Keychron B1 Pro",
-				"description": "Ultra-thin wireless keyboard"
+				"description": "Ultra-thin wireless scissor-switch keyboard",
+				"spec": "75% layout · 2.4GHz / BT 5.2 / Wired · ZMK"
 			},
 			{
 				"name": "Keychron M6",
-				"description": "Ergonomic wireless mouse with infinite scroll"
+				"description": "Ergonomic wireless mouse with dual-mode scroll wheel",
+				"spec": "PAW3395 · 26000 DPI · 1000Hz · 78g"
 			}
 		]
 	},
@@ -108,12 +112,24 @@
 		"title": "Audio",
 		"tools": [
 			{
-				"name": "Tangzu Wan'er SG 2 Emerald Jade Dragon",
-				"description": "10mm PET Single Dynamic In-Ear Earphones"
+				"name": "Moondrop Chu 3",
+				"description": "Compact zinc-alloy in-ear monitor",
+				"spec": "10mm Al-Mg DD · 16Ω · 0.78mm 2-pin"
+			},
+			{
+				"name": "TRN MT1",
+				"description": "Dual-magnet dynamic driver in-ear monitor",
+				"spec": "10mm Bio-cellulose DD · 22Ω · 0.75mm 2-pin"
+			},
+			{
+				"name": "JCALLY JCX",
+				"description": "Silver-plated modular IEM upgrade cable",
+				"spec": "5N OFC · 2-pin · Interchangeable plug"
 			},
 			{
 				"name": "Edifier X5 Pro",
-				"description": "True wireless earbuds with Active Noise Cancellation"
+				"description": "True wireless earbuds with Active Noise Cancellation",
+				"spec": "10mm Dynamic Driver · Bluetooth 5.3 · IP55"
 			}
 		]
 	}

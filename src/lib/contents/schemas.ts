@@ -77,6 +77,7 @@ export const toolsSchema = z.array(
 			z.object({
 				name: z.string(),
 				description: z.string(),
+				spec: z.string().optional(),
 				href: z.string().optional(),
 			}),
 		),

@@ -5,11 +5,12 @@ import Heading from "@/components/common/Heading.astro";
 interface Props {
 	name: string;
 	description: string;
+	spec?: string;
 	showDescription?: boolean;
 	href?: string;
 }
 
-const { name, description, showDescription, href } = Astro.props;
+const { name, description, spec, showDescription, href } = Astro.props;
 ---
 
 <li class="flex flex-col" data-testid="tool-item">
@@ -38,6 +39,11 @@ const { name, description, showDescription, href } = Astro.props;
 		{showDescription && (
 			<p class="text-muted-foreground mt-px text-xs leading-relaxed">
 				{description}
+			</p>
+		)}
+		{showDescription && spec && (
+			<p class="text-muted-foreground/80 mt-0.5 font-mono text-[11px] leading-relaxed">
+				{spec}
 			</p>
 		)}
 	</div>
