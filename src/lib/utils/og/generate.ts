@@ -25,15 +25,9 @@ const LOGO_PATH = join(
 	"logo-light.svg",
 );
 
-const fontNormalPromise = readFile(FONT_NORMAL_PATH).then((buf) =>
-	buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength),
-);
-const fontBoldPromise = readFile(FONT_BOLD_PATH).then((buf) =>
-	buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength),
-);
-const titleFontPromise = readFile(TITLE_FONT_PATH).then((buf) =>
-	buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength),
-);
+const fontNormalPromise = readFile(FONT_NORMAL_PATH);
+const fontBoldPromise = readFile(FONT_BOLD_PATH);
+const titleFontPromise = readFile(TITLE_FONT_PATH);
 const logoBase64Promise = readFile(LOGO_PATH).then(
 	(logoBuffer) => `data:image/svg+xml;base64,${logoBuffer.toString("base64")}`,
 );
