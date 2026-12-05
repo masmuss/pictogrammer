@@ -1,3 +1,10 @@
+# [2.12.0](https://github.com/masmuss/pictogrammer/compare/v2.11.1...v2.12.0) (2026-12-05)
+
+
+### Features
+
+* **tools:** add spec field to tool listings ([d634c70](https://github.com/masmuss/pictogrammer/commit/d634c70a9d878be63321481782352db70023a8d5))
+
 ## [2.11.1](https://github.com/masmuss/pictogrammer/compare/v2.11.0...v2.11.1) (2026-12-01)
 
 
