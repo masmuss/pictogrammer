@@ -27,6 +27,7 @@ const titleClasses = clampTitle
 	? ["font-medium transition-colors", "sm:line-clamp-1"]
 	: ["font-medium transition-colors"];
 const visibleTags = showTags ? post.data.tags : [];
+const isExternal = Boolean(post.data.externalUrl);
 ---
 
 <li
@@ -35,16 +36,18 @@ const visibleTags = showTags ? post.data.tags : [];
 >
 	<a
 		href={getPostUrl(post)}
+		target={isExternal ? "_blank" : undefined}
+		rel={isExternal ? "noopener noreferrer" : undefined}
 		class="scroll-reveal group/post hover:bg-muted/40 focus-visible:ring-ring duration-fast -mx-3 block rounded-lg px-3 py-3 transition-all focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
 	>
 		<div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4 md:justify-between">
 			<span
 				class="flex min-w-0 items-center"
-				transition:name={`title-${post.id}`}
+				transition:name={isExternal ? undefined : `title-${post.id}`}
 			>
 				<span class:list={titleClasses}>{post.data.title}</span>
 				{post.data.draft && <DraftBadge />}
-				{post.data.externalUrl && (
+				{isExternal && (
 					<span class="ml-1.5 inline-flex shrink-0 items-center">
 						<Icon
 							name="ph:arrow-up-right"
@@ -52,7 +55,7 @@ const visibleTags = showTags ? post.data.tags : [];
 							aria-hidden="true"
 							focusable="false"
 						/>
-						<span class="sr-only">External post</span>
+						<span class="sr-only">External post (opens in a new tab)</span>
 					</span>
 				)}
 			</span>

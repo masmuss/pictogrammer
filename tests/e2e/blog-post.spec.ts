@@ -78,8 +78,13 @@ test.describe("Blog Post Details", () => {
 			"href",
 			"https://mkhoirul.substack.com/p/i-miss-being-an-beginner?r=6a8zq1",
 		);
+		await expect(externalPostLink).toHaveAttribute("target", "_blank");
+		await expect(externalPostLink).toHaveAttribute(
+			"rel",
+			"noopener noreferrer",
+		);
 		await expect(externalPostLink).toHaveAccessibleName(
-			/I Miss Being a Beginner.*External post/,
+			/I Miss Being a Beginner.*External post \(opens in a new tab\)/,
 		);
 		await expect(externalPostLink.locator("svg")).toHaveAttribute(
 			"aria-hidden",
