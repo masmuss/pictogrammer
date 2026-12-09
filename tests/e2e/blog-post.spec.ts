@@ -5,9 +5,6 @@ import { expect, test } from "@playwright/test";
  * Verifies content rendering and navigation features.
  */
 test.describe("Blog Post Details", () => {
-	// Set a longer timeout due to build and navigation overhead
-	test.setTimeout(60000);
-
 	test("should load a blog post and its features", async ({ page }) => {
 		// 1. Navigate to the blog index page
 		await page.goto("/blog");
@@ -16,7 +13,7 @@ test.describe("Blog Post Details", () => {
 		const firstPostLink = page
 			.locator("[data-testid='post-preview'] a[href^='/blog/']")
 			.first();
-		await expect(firstPostLink).toBeVisible({ timeout: 15000 });
+		await expect(firstPostLink).toBeVisible({ timeout: 15_000 });
 
 		// Capture the target URL for validation
 		const targetUrl = await firstPostLink.getAttribute("href");
@@ -26,7 +23,7 @@ test.describe("Blog Post Details", () => {
 		if (targetUrl) {
 			await Promise.all([
 				page.waitForURL(`**${targetUrl}`, {
-					timeout: 15000,
+					timeout: 15_000,
 					waitUntil: "domcontentloaded",
 				}),
 				firstPostLink.click(),
@@ -45,7 +42,7 @@ test.describe("Blog Post Details", () => {
 
 		// Check for the presence of the article tag
 		const article = page.locator("article").first();
-		await expect(article).toBeVisible({ timeout: 15000 });
+		await expect(article).toBeVisible({ timeout: 15_000 });
 
 		// Ensure the main heading (H1) is visible
 		await expect(page.locator("h1").first()).toBeVisible();
@@ -56,7 +53,7 @@ test.describe("Blog Post Details", () => {
 		await page.waitForTimeout(1000);
 
 		const toTopBtn = page.locator("#to-top-btn");
-		await expect(toTopBtn).toBeVisible({ timeout: 10000 });
+		await expect(toTopBtn).toBeVisible({ timeout: 10_000 });
 
 		await toTopBtn.click();
 
@@ -72,7 +69,7 @@ test.describe("Blog Post Details", () => {
 		await page.goto("/blog");
 
 		const externalPostLink = page.getByRole("link", {
-			name: /I Miss Being a Beginner/,
+			name: /I Miss Being a Beginner/u,
 		});
 		await expect(externalPostLink).toHaveAttribute(
 			"href",
@@ -84,7 +81,7 @@ test.describe("Blog Post Details", () => {
 			"noopener noreferrer",
 		);
 		await expect(externalPostLink).toHaveAccessibleName(
-			/I Miss Being a Beginner.*External post \(opens in a new tab\)/,
+			/I Miss Being a Beginner.*External post \(opens in a new tab\)/u,
 		);
 		await expect(externalPostLink.locator("svg")).toHaveAttribute(
 			"aria-hidden",
