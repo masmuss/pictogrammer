@@ -4,12 +4,12 @@ import {
 	getPostSection,
 	getPostTimestamp,
 	getPostYear,
-} from "@/lib/contents/posts/date";
+} from "@/lib/contents/posts/date.ts";
 import {
 	groupPostsByYear,
 	groupPostsForArchive,
-} from "@/lib/contents/posts/grouping";
-import type { CollectionPosts } from "@/types";
+} from "@/lib/contents/posts/grouping.ts";
+import type { CollectionPosts } from "@/types.ts";
 
 function createPost(id: string, date: string, title = id): CollectionPosts {
 	return {
@@ -79,12 +79,12 @@ describe("groupPostsForArchive", () => {
 					{
 						month: 7,
 						monthName: "August",
-						posts: [posts[2]],
+						posts: [posts[2]!],
 					},
 					{
 						month: 6,
 						monthName: "July",
-						posts: [posts[1], posts[3]],
+						posts: [posts[1]!, posts[3]!],
 					},
 				],
 			},
@@ -95,7 +95,7 @@ describe("groupPostsForArchive", () => {
 					{
 						month: 0,
 						monthName: "January",
-						posts: [posts[0]],
+						posts: [posts[0]!],
 					},
 				],
 			},
