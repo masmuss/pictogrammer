@@ -17,9 +17,12 @@ import {
 	test,
 	vi,
 } from "bun:test";
-import * as compiler from "@astrojs/compiler-rs";
+import { transform } from "@astrojs/compiler-rs";
 import phIcons from "@iconify-json/ph/icons.json" with { type: "json" };
 import { plugin } from "bun";
+
+// Hoisted so it is compiled once, not on every module load.
+const ASTRO_FILE = /\.astro$/u;
 
 plugin({
 	name: "astro-unit-preload",
@@ -56,10 +59,11 @@ plugin({
 			loader: "object",
 		}));
 
-		build.onLoad({ filter: /\.astro$/u }, async (args) => {
+		build.onLoad({ filter: ASTRO_FILE }, async (args) => {
 			const source = await Bun.file(args.path).text();
-			const result = compiler.transform(source, {
+			const result = transform(source, {
 				filename: args.path,
+				// biome-ignore lint/style/useNamingConvention: option name defined by the compiler API
 				internalURL: "astro/runtime/server/index.js",
 				resolvePath: (specifier: string) => specifier,
 			});
