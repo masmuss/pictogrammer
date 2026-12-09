@@ -3,6 +3,13 @@ dist/
 playwright-report/
 test-results/
 
+# CI scratch files (see docs/ci.md)
+.ci/job-start
+.ci/changed.txt
+.ci/selected.txt
+.ci/playwright-report.json
+.ci/reports/
+
 # generated types
 .astro/
 
