@@ -185,9 +185,8 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: playwright-report-${{ matrix.shard }}
-          path: |
-            playwright-report/
-            .ci/playwright-report.json
+          path: .ci/playwright-report.json
+          if-no-files-found: error
           retention-days: 30
 
   # Main records per-file times on every full run; the sharder balances from
@@ -219,7 +218,7 @@ jobs:
           path: .ci/reports
 
       - name: Record timings
-        run: bun scripts/record-timings.ts .ci/reports/*/playwright-report.json
+        run: bun scripts/record-timings.ts .ci/reports
 
       - name: Commit timings
         run: |
@@ -231,4 +230,5 @@ jobs:
           git config user.email github-actions@github.com
           git add .ci/test-timings.json
           git commit -m "chore(ci): record e2e timings [skip ci]"
+          git pull --rebase origin main
           git push

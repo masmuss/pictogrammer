@@ -1,7 +1,10 @@
 // Records per-file E2E durations from Playwright JSON reports.
 // Runs on every full run on main; the sharder reads the result.
 //
-//   bun scripts/record-timings.ts .ci/reports/*/playwright-report.json
+//   bun scripts/record-timings.ts .ci/reports
+//   bun scripts/record-timings.ts .ci/playwright-report.json
+
+import { Glob } from "bun";
 
 interface PlaywrightResult {
 	duration: number;
@@ -23,9 +26,30 @@ interface PlaywrightReport {
 }
 
 const TIMINGS_PATH = ".ci/test-timings.json";
-const reportPaths = process.argv.slice(2);
+const args = process.argv.slice(2);
+if (args.length === 0) {
+	console.error(
+		"Usage: bun scripts/record-timings.ts <report.json | reports-dir>...",
+	);
+	process.exit(1);
+}
+
+// Accept files or directories (the CI job downloads artifacts into one dir).
+const reportPaths: string[] = [];
+for (const arg of args) {
+	if (arg.endsWith(".json")) {
+		reportPaths.push(arg);
+		continue;
+	}
+	for (const match of new Glob("**/playwright-report.json").scanSync({
+		cwd: arg,
+		dot: true,
+	})) {
+		reportPaths.push(`${arg}/${match}`);
+	}
+}
 if (reportPaths.length === 0) {
-	console.error("Usage: bun scripts/record-timings.ts <report.json...>");
+	console.error(`No Playwright JSON reports found in: ${args.join(", ")}`);
 	process.exit(1);
 }
 
