@@ -40,7 +40,9 @@ const changed =
 				.split("\n")
 				.filter(Boolean);
 
-const specs = [...new Glob("tests/e2e/*.spec.ts").scanSync()].sort();
+const specs = [...new Glob("tests/e2e/*.spec.ts").scanSync()].sort((a, b) =>
+	a.localeCompare(b),
+);
 const specSources = new Map<string, string>();
 for (const spec of specs) {
 	specSources.set(spec, await Bun.file(spec).text());

@@ -12,7 +12,7 @@ const shardCount = Number(process.env.SHARDS ?? 1);
 const arg = process.argv[2];
 
 const timings = (await Bun.file(TIMINGS_PATH).json()) as Record<string, number>;
-const files = Object.keys(timings).sort();
+const files = Object.keys(timings).sort((a, b) => a.localeCompare(b));
 
 function assign(): string[][] {
 	const shards: string[][] = Array.from({ length: shardCount }, () => []);
