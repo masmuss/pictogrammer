@@ -1,4 +1,4 @@
-import { expect, test as it } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { assertNoA11yViolations, preparePageForAxe } from "./helpers/axe.ts";
 
 /**
@@ -10,8 +10,8 @@ import { assertNoA11yViolations, preparePageForAxe } from "./helpers/axe.ts";
 // Mobile viewport audits
 // ---------------------------------------------------------------------------
 
-it.describe("Mobile viewport audits", () => {
-	it.use({ viewport: { width: 375, height: 812 } });
+test.describe("Mobile viewport audits", () => {
+	test.use({ viewport: { width: 375, height: 812 } });
 
 	const mobilePages = [
 		{ name: "Homepage", path: "/", disableRules: ["color-contrast"] },
@@ -22,7 +22,7 @@ it.describe("Mobile viewport audits", () => {
 	];
 
 	for (const pageInfo of mobilePages) {
-		it(`"${pageInfo.name}" mobile should have zero a11y violations`, async ({
+		test(`"${pageInfo.name}" mobile should have zero a11y violations`, async ({
 			page,
 		}) => {
 			await page.goto(pageInfo.path);
@@ -38,10 +38,10 @@ it.describe("Mobile viewport audits", () => {
 // Touch target minimum size (mobile)
 // ---------------------------------------------------------------------------
 
-it.describe("Touch targets", () => {
-	it.use({ viewport: { width: 375, height: 812 } });
+test.describe("Touch targets", () => {
+	test.use({ viewport: { width: 375, height: 812 } });
 
-	it("interactive elements should have adequate touch target size", async ({
+	test("interactive elements should have adequate touch target size", async ({
 		page,
 	}) => {
 		await page.goto("/");
@@ -96,8 +96,8 @@ it.describe("Touch targets", () => {
 // Image alt text
 // ---------------------------------------------------------------------------
 
-it.describe("Image alt text", () => {
-	it("all images should have alt attribute on homepage", async ({ page }) => {
+test.describe("Image alt text", () => {
+	test("all images should have alt attribute on homepage", async ({ page }) => {
 		await page.goto("/");
 		await preparePageForAxe(page);
 
@@ -110,7 +110,7 @@ it.describe("Image alt text", () => {
 		}
 	});
 
-	it("logo image should have meaningful alt text", async ({ page }) => {
+	test("logo image should have meaningful alt text", async ({ page }) => {
 		await page.goto("/");
 		const logo = page.locator("header img").first();
 		await expect(logo).toHaveAttribute("alt", /./u); // non-empty

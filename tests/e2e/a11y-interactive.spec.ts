@@ -1,4 +1,4 @@
-import { expect, test as it } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { assertNoA11yViolations, preparePageForAxe } from "./helpers/axe.ts";
 
 /**
@@ -9,8 +9,8 @@ import { assertNoA11yViolations, preparePageForAxe } from "./helpers/axe.ts";
 // Skip-to-content link
 // ---------------------------------------------------------------------------
 
-it.describe("Skip-to-content link", () => {
-	it("should be visible on first Tab press", async ({ page }) => {
+test.describe("Skip-to-content link", () => {
+	test("should be visible on first Tab press", async ({ page }) => {
 		await page.goto("/");
 		await page.keyboard.press("Tab");
 
@@ -19,7 +19,7 @@ it.describe("Skip-to-content link", () => {
 		await expect(skipLink).toHaveText(/skip/iu);
 	});
 
-	it("should move focus to main content when activated", async ({ page }) => {
+	test("should move focus to main content when activated", async ({ page }) => {
 		await page.goto("/");
 		await page.keyboard.press("Tab"); // focus skip link
 		await page.keyboard.press("Enter"); // activate it
@@ -36,8 +36,8 @@ it.describe("Skip-to-content link", () => {
 // Reduced motion
 // ---------------------------------------------------------------------------
 
-it.describe("prefers-reduced-motion", () => {
-	it("should disable animations when user prefers reduced motion", async ({
+test.describe("prefers-reduced-motion", () => {
+	test("should disable animations when user prefers reduced motion", async ({
 		page,
 	}) => {
 		await page.emulateMedia({ reducedMotion: "reduce" });
@@ -54,7 +54,7 @@ it.describe("prefers-reduced-motion", () => {
 		expect(duration).toBeLessThanOrEqual(0.01);
 	});
 
-	it("should not animate when user prefers reduced motion", async ({
+	test("should not animate when user prefers reduced motion", async ({
 		page,
 	}) => {
 		await page.emulateMedia({ reducedMotion: "reduce" });
@@ -84,9 +84,9 @@ it.describe("prefers-reduced-motion", () => {
 // Dark mode
 // ---------------------------------------------------------------------------
 
-it.describe("Dark mode", () => {
-	it.describe.configure({ mode: "serial" });
-	it("homepage dark mode should have zero a11y violations", async ({
+test.describe("Dark mode", () => {
+	test.describe.configure({ mode: "serial" });
+	test("homepage dark mode should have zero a11y violations", async ({
 		page,
 	}) => {
 		await page.goto("/");
@@ -95,7 +95,7 @@ it.describe("Dark mode", () => {
 		await assertNoA11yViolations(page, { disableRules: ["color-contrast"] });
 	});
 
-	it("blog post dark mode should have zero a11y violations", async ({
+	test("blog post dark mode should have zero a11y violations", async ({
 		page,
 	}) => {
 		await page.goto("/blog");
@@ -117,10 +117,10 @@ it.describe("Dark mode", () => {
 // Mobile menu (dialog)
 // ---------------------------------------------------------------------------
 
-it.describe("Mobile menu", () => {
-	it.use({ viewport: { width: 375, height: 812 } });
+test.describe("Mobile menu", () => {
+	test.use({ viewport: { width: 375, height: 812 } });
 
-	it("open state should have zero a11y violations", async ({ page }) => {
+	test("open state should have zero a11y violations", async ({ page }) => {
 		await page.goto("/");
 		await preparePageForAxe(page);
 
@@ -133,7 +133,7 @@ it.describe("Mobile menu", () => {
 		await assertNoA11yViolations(page, { disableRules: ["color-contrast"] });
 	});
 
-	it("should close on Escape key", async ({ page }) => {
+	test("should close on Escape key", async ({ page }) => {
 		await page.goto("/");
 		const menuBtn = page.locator("#menu-toggle");
 		await menuBtn.click();
@@ -146,7 +146,7 @@ it.describe("Mobile menu", () => {
 		await expect(nav).toHaveAttribute("inert", "", { timeout: 1000 });
 	});
 
-	it("toggle button should reflect expanded state", async ({ page }) => {
+	test("toggle button should reflect expanded state", async ({ page }) => {
 		await page.goto("/");
 		const toggle = page.locator("#menu-toggle");
 
@@ -162,8 +162,8 @@ it.describe("Mobile menu", () => {
 // Search modal (dialog)
 // ---------------------------------------------------------------------------
 
-it.describe("Search modal", () => {
-	it("open state should have zero a11y violations", async ({ page }) => {
+test.describe("Search modal", () => {
+	test("open state should have zero a11y violations", async ({ page }) => {
 		await page.goto("/");
 		await preparePageForAxe(page);
 
@@ -179,7 +179,7 @@ it.describe("Search modal", () => {
 		await assertNoA11yViolations(page);
 	});
 
-	it("should close on Escape key", async ({ page }) => {
+	test("should close on Escape key", async ({ page }) => {
 		await page.goto("/");
 		const trigger = page.locator('button[aria-label="Search"]');
 		await trigger.click();
@@ -194,7 +194,7 @@ it.describe("Search modal", () => {
 		await expect(dialog).not.toBeVisible();
 	});
 
-	it("should close when clicking backdrop", async ({ page }) => {
+	test("should close when clicking backdrop", async ({ page }) => {
 		await page.goto("/");
 		const trigger = page.locator('button[aria-label="Search"]');
 		await trigger.click();
@@ -217,8 +217,8 @@ it.describe("Search modal", () => {
 // Keyboard navigation
 // ---------------------------------------------------------------------------
 
-it.describe("Keyboard navigation", () => {
-	it("Tab should cycle through focusable elements with visible focus indicator", async ({
+test.describe("Keyboard navigation", () => {
+	test("Tab should cycle through focusable elements with visible focus indicator", async ({
 		page,
 	}) => {
 		await page.goto("/");
@@ -245,7 +245,7 @@ it.describe("Keyboard navigation", () => {
 		expect(visibleFocusCount).toBeGreaterThanOrEqual(4);
 	});
 
-	it("first tab should reach skip-to-content, second tab should reach header", async ({
+	test("first tab should reach skip-to-content, second tab should reach header", async ({
 		page,
 	}) => {
 		await page.goto("/");
@@ -265,7 +265,7 @@ it.describe("Keyboard navigation", () => {
 // Heading hierarchy
 // ---------------------------------------------------------------------------
 
-it.describe("Heading hierarchy", () => {
+test.describe("Heading hierarchy", () => {
 	const pagesToCheck = [
 		{ name: "Homepage", path: "/" },
 		{ name: "About", path: "/about" },
@@ -274,7 +274,7 @@ it.describe("Heading hierarchy", () => {
 	];
 
 	for (const pageInfo of pagesToCheck) {
-		it(`"${pageInfo.name}" should have exactly one h1`, async ({ page }) => {
+		test(`"${pageInfo.name}" should have exactly one h1`, async ({ page }) => {
 			await page.goto(pageInfo.path);
 			await preparePageForAxe(page);
 
@@ -283,7 +283,7 @@ it.describe("Heading hierarchy", () => {
 		});
 	}
 
-	it("headings should not skip levels on blog post", async ({ page }) => {
+	test("headings should not skip levels on blog post", async ({ page }) => {
 		await page.goto("/blog");
 		const firstPostLink = page
 			.locator("[data-testid='post-preview'] a[href^='/blog/']")

@@ -62,12 +62,11 @@ describe("groupPostsByYear", () => {
 
 describe("groupPostsForArchive", () => {
 	it("groups posts by descending year and month with counts", () => {
-		const posts = [
-			createPost("older", "2024-01-01"),
-			createPost("newer-month", "2025-07-01"),
-			createPost("newer-year", "2025-08-01"),
-			createPost("same-month", "2025-07-20"),
-		];
+		const older = createPost("older", "2024-01-01");
+		const newerMonth = createPost("newer-month", "2025-07-01");
+		const newerYear = createPost("newer-year", "2025-08-01");
+		const sameMonth = createPost("same-month", "2025-07-20");
+		const posts = [older, newerMonth, newerYear, sameMonth];
 
 		const archive = groupPostsForArchive(posts);
 
@@ -79,12 +78,12 @@ describe("groupPostsForArchive", () => {
 					{
 						month: 7,
 						monthName: "August",
-						posts: [posts[2]!],
+						posts: [newerYear],
 					},
 					{
 						month: 6,
 						monthName: "July",
-						posts: [posts[1]!, posts[3]!],
+						posts: [newerMonth, sameMonth],
 					},
 				],
 			},
@@ -95,7 +94,7 @@ describe("groupPostsForArchive", () => {
 					{
 						month: 0,
 						monthName: "January",
-						posts: [posts[0]!],
+						posts: [older],
 					},
 				],
 			},

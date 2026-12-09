@@ -3,8 +3,6 @@
 //
 //   bun scripts/record-timings.ts .ci/reports/*/playwright-report.json
 
-import process from "node:process";
-
 interface PlaywrightResult {
 	duration: number;
 }

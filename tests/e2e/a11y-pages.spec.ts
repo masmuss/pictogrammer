@@ -1,4 +1,4 @@
-import { test as it } from "@playwright/test";
+import { test } from "@playwright/test";
 import { assertNoA11yViolations, preparePageForAxe } from "./helpers/axe.ts";
 
 /**
@@ -10,7 +10,7 @@ import { assertNoA11yViolations, preparePageForAxe } from "./helpers/axe.ts";
 // Static page audits — desktop
 // ---------------------------------------------------------------------------
 
-it.describe("Desktop page audits", () => {
+test.describe("Desktop page audits", () => {
 	const pagesToAudit: Array<{
 		name: string;
 		path: string;
@@ -34,7 +34,7 @@ it.describe("Desktop page audits", () => {
 	];
 
 	for (const pageInfo of pagesToAudit) {
-		it(`"${pageInfo.name}" should have zero a11y violations`, async ({
+		test(`"${pageInfo.name}" should have zero a11y violations`, async ({
 			page,
 		}) => {
 			await page.goto(pageInfo.path);
@@ -50,8 +50,8 @@ it.describe("Desktop page audits", () => {
 // 404 page
 // ---------------------------------------------------------------------------
 
-it.describe("404 page", () => {
-	it("should be accessible with zero violations", async ({ page }) => {
+test.describe("404 page", () => {
+	test("should be accessible with zero violations", async ({ page }) => {
 		await page.goto("/this-page-does-not-exist-404");
 		await preparePageForAxe(page);
 		await assertNoA11yViolations(page, { disableRules: ["color-contrast"] });
@@ -62,8 +62,8 @@ it.describe("404 page", () => {
 // Individual content pages
 // ---------------------------------------------------------------------------
 
-it.describe("Individual content pages", () => {
-	it("blog post should be accessible", async ({ page }) => {
+test.describe("Individual content pages", () => {
+	test("blog post should be accessible", async ({ page }) => {
 		await page.goto("/blog");
 		const firstPostLink = page
 			.locator("[data-testid='post-preview'] a[href^='/blog/']")
@@ -77,7 +77,7 @@ it.describe("Individual content pages", () => {
 		});
 	});
 
-	it("blog series page should be accessible", async ({ page }) => {
+	test("blog series page should be accessible", async ({ page }) => {
 		await page.goto("/blog/series");
 		const firstSeriesLink = page
 			.locator("main a[href*='/blog/series/']")
@@ -87,7 +87,7 @@ it.describe("Individual content pages", () => {
 		await assertNoA11yViolations(page, { disableRules: ["color-contrast"] });
 	});
 
-	it("individual tag page should be accessible", async ({ page }) => {
+	test("individual tag page should be accessible", async ({ page }) => {
 		await page.goto("/tags");
 		const firstTagLink = page.locator("main a[href*='/tags/']").first();
 		await firstTagLink.click();

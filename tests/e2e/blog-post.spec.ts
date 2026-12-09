@@ -1,11 +1,11 @@
-import { expect, test as it } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 /**
  * E2E tests for the Blog Post detail page.
  * Verifies content rendering and navigation features.
  */
-it.describe("Blog Post Details", () => {
-	it("should load a blog post and its features", async ({ page }) => {
+test.describe("Blog Post Details", () => {
+	test("should load a blog post and its features", async ({ page }) => {
 		// 1. Navigate to the blog index page
 		await page.goto("/blog");
 
@@ -63,7 +63,7 @@ it.describe("Blog Post Details", () => {
 		expect(scrollY).toBeLessThan(100);
 	});
 
-	it("links externally hosted posts directly to their source", async ({
+	test("links externally hosted posts directly to their source", async ({
 		page,
 	}) => {
 		await page.goto("/blog");
@@ -89,7 +89,7 @@ it.describe("Blog Post Details", () => {
 		);
 	});
 
-	it("keeps a local redirect for externally hosted posts", async ({
+	test("keeps a local redirect for externally hosted posts", async ({
 		request,
 	}) => {
 		const response = await request.get(

@@ -7,8 +7,6 @@
 // turns into testMatch. scripts/shard.ts --verify proves every spec file was
 // assigned to exactly one shard.
 
-import process from "node:process";
-
 const TIMINGS_PATH = ".ci/test-timings.json";
 const shardCount = Number(process.env.SHARDS ?? 1);
 const arg = process.argv[2];

@@ -63,7 +63,6 @@ plugin({
 			const source = await Bun.file(args.path).text();
 			const result = transform(source, {
 				filename: args.path,
-				// biome-ignore lint/style/useNamingConvention: option name defined by the compiler API
 				internalURL: "astro/runtime/server/index.js",
 				resolvePath: (specifier: string) => specifier,
 			});

@@ -3,8 +3,6 @@
 //
 //   bun scripts/check-budget.ts <job-name>
 
-import process from "node:process";
-
 const BUDGETS_PATH = ".ci/budgets.json";
 const START_PATH = ".ci/job-start";
 

@@ -7,7 +7,6 @@
 // Anything that is not a single page file selects every spec. The list of
 // such inputs is RUN_EVERYTHING below and is documented in docs/ci.md.
 
-import process from "node:process";
 import { Glob } from "bun";
 
 // Inputs that can change any rendered page: run everything.

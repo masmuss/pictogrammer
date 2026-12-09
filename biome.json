@@ -19,24 +19,12 @@
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"preset": "all",
+			"preset": "recommended",
 			"a11y": {
 				"noSvgWithoutTitle": "off"
 			},
-			"correctness": {
-				"noUnresolvedImports": "off",
-				"noUndeclaredDependencies": "off",
-				"noUndeclaredVariables": "off",
-				"useQwikValidLexicalScope": "off"
-			},
 			"suspicious": {
 				"noExplicitAny": "warn"
-			},
-			"nursery": {
-				"useTailwindSortedClasses": {
-					"level": "warn",
-					"fix": "safe"
-				}
 			},
 			"style": {
 				"noParameterAssign": "error",
@@ -49,6 +37,12 @@
 				"useNumberNamespace": "error",
 				"noInferrableTypes": "error",
 				"noUselessElse": "error"
+			},
+			"nursery": {
+				"useTailwindSortedClasses": {
+					"level": "warn",
+					"fix": "safe"
+				}
 			}
 		}
 	},
