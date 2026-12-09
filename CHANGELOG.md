@@ -1,3 +1,16 @@
+## [2.12.1](https://github.com/masmuss/pictogrammer/compare/v2.12.0...v2.12.1) (2026-12-09)
+
+### Bug Fixes
+
+* **blog:** open external post previews in new tabs ([85828f2](https://github.com/masmuss/pictogrammer/commit/85828f22403f4036402fe19f6a826207d68374dd))
+* **ci:** record e2e timings from downloaded artifacts ([94c6d5e](https://github.com/masmuss/pictogrammer/commit/94c6d5ed5eeb74303ad55c47c9cdb2772421d3d8))
+* **ci:** resolve the six SonarCloud findings ([9f9d03e](https://github.com/masmuss/pictogrammer/commit/9f9d03eeed9b3e941c81e8757d144bcf3747e266))
+* **release:** run semantic-release on Node 26 ([3489c1b](https://github.com/masmuss/pictogrammer/commit/3489c1b2e204f47cc14bd207d37fcb3b458bc13a))
+
+### Performance Improvements
+
+* **ci:** parallel jobs, timed shards, bun test, no retries ([81f9b04](https://github.com/masmuss/pictogrammer/commit/81f9b042a28d02c48a1515efb8cea988b4973935))
+
 # [2.12.0](https://github.com/masmuss/pictogrammer/compare/v2.11.1...v2.12.0) (2026-12-05)
 
 
