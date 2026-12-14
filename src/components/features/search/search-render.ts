@@ -82,8 +82,10 @@ export class SearchRenderer {
 		this.el.hint?.classList.add("hidden");
 		this.el.empty?.classList.add("hidden");
 		this.el.list?.classList.remove("hidden");
-		this.el.status?.classList.remove("hidden");
-		if (this.el.count) {
+
+		const isSearch = state.query.trim().length >= MIN_QUERY_LENGTH;
+		this.el.status?.classList.toggle("hidden", !isSearch);
+		if (isSearch && this.el.count) {
 			this.el.count.textContent = `${state.flatItems.length} results found`;
 		}
 

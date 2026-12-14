@@ -75,6 +75,9 @@ test("search modal supports open, close, no-results, and keyboard navigation", a
 	const searchInput = page.getByPlaceholder("Search projects, articles...");
 	await expect(searchInput).toBeFocused();
 
+	await expect(modal.getByText("Pages", { exact: true })).toBeVisible();
+	await expect(modal.locator("[data-search-result]").first()).toBeVisible();
+
 	await page.keyboard.press("Escape");
 	await expect(modal).not.toBeVisible();
 

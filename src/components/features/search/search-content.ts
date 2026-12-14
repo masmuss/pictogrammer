@@ -17,6 +17,7 @@ export function pagefindResultsToGroup(
 				kind: "content",
 				label: result.meta.title,
 				subtitle: result.excerpt,
+				icon: "file-text",
 				href: result.url,
 			};
 		}),
