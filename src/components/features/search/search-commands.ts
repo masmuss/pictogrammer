@@ -8,7 +8,7 @@ export interface CommandItem {
 	icon?: string;
 	keywords?: string[];
 	href?: string;
-	run?: () => void;
+	run?: () => string | undefined | Promise<string | undefined>;
 }
 
 export interface CommandGroup {

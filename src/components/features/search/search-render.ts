@@ -13,6 +13,7 @@ interface SearchElements {
 	hint: HTMLDivElement | null;
 	spinner: HTMLDivElement | null;
 	escBtn: HTMLButtonElement | null;
+	feedback: HTMLSpanElement | null;
 }
 
 function queryElements(content: HTMLElement | null): SearchElements {
@@ -25,6 +26,7 @@ function queryElements(content: HTMLElement | null): SearchElements {
 		hint: null,
 		spinner: null,
 		escBtn: null,
+		feedback: null,
 	};
 	if (!content) return empty;
 
@@ -37,11 +39,13 @@ function queryElements(content: HTMLElement | null): SearchElements {
 		hint: content.querySelector<HTMLDivElement>("[data-search-hint]"),
 		spinner: content.querySelector<HTMLDivElement>("[data-search-spinner]"),
 		escBtn: content.querySelector<HTMLButtonElement>("[data-search-esc]"),
+		feedback: content.querySelector<HTMLSpanElement>("[data-search-feedback]"),
 	};
 }
 
 export class SearchRenderer {
 	private readonly el: SearchElements;
+	private feedbackTimer: ReturnType<typeof setTimeout> | null = null;
 
 	constructor(dialogRoot: HTMLElement) {
 		const content = dialogRoot.querySelector<HTMLElement>(
@@ -78,6 +82,20 @@ export class SearchRenderer {
 		}
 
 		this.scrollSelectedIntoView();
+	}
+
+	showFeedback(message: string): void {
+		const el = this.el.feedback;
+		if (!el) return;
+
+		el.textContent = message;
+		el.classList.remove("hidden");
+
+		if (this.feedbackTimer) clearTimeout(this.feedbackTimer);
+		this.feedbackTimer = setTimeout(() => {
+			el.classList.add("hidden");
+			this.feedbackTimer = null;
+		}, 1600);
 	}
 
 	render(state: SearchState): void {
