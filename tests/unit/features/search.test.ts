@@ -1,33 +1,113 @@
 import { describe, expect, it } from "vitest";
+import type { CommandItem } from "@/components/features/search/search-commands";
+import { pagefindResultsToGroup } from "@/components/features/search/search-content";
 import {
 	createInitialState,
+	getActiveItem,
 	resetState,
+	setGroups,
 } from "@/components/features/search/search-state";
 import { MIN_QUERY_LENGTH, SEARCH_DEBOUNCE_MS } from "@/lib/search/constants";
 import { normalizeResultUrl } from "@/lib/search/pagefind";
 
+function command(id: string): CommandItem {
+	return { id, kind: "page", label: id };
+}
+
 describe("createInitialState", () => {
-	it("returns a closed, empty state", () => {
+	it("returns an empty command state", () => {
 		expect(createInitialState()).toEqual({
 			query: "",
-			results: [],
+			groups: [],
+			flatItems: [],
 			isSearching: false,
-			selectedIndex: -1,
+			activeId: null,
 		});
 	});
 });
 
+describe("setGroups", () => {
+	it("flattens groups and selects the first item", () => {
+		const state = createInitialState();
+
+		setGroups(state, [
+			{
+				id: "pages",
+				label: "Pages",
+				items: [command("page:home"), command("page:about")],
+			},
+			{ id: "actions", label: "Actions", items: [command("action:theme")] },
+		]);
+
+		expect(state.flatItems.map((item) => item.id)).toEqual([
+			"page:home",
+			"page:about",
+			"action:theme",
+		]);
+		expect(state.activeId).toBe("page:home");
+	});
+
+	it("clears the selection when there are no items", () => {
+		const state = createInitialState();
+		state.activeId = "stale";
+
+		setGroups(state, []);
+
+		expect(state.flatItems).toEqual([]);
+		expect(state.activeId).toBeNull();
+	});
+});
+
+describe("getActiveItem", () => {
+	it("returns the item matching the active id", () => {
+		const state = createInitialState();
+		setGroups(state, [
+			{ id: "pages", label: "Pages", items: [command("page:home")] },
+		]);
+
+		expect(getActiveItem(state)?.id).toBe("page:home");
+	});
+
+	it("returns null when the active id is missing", () => {
+		const state = createInitialState();
+		state.activeId = "missing";
+
+		expect(getActiveItem(state)).toBeNull();
+	});
+});
+
 describe("resetState", () => {
-	it("clears query, results, and selection", () => {
+	it("clears query, groups, items, and selection", () => {
 		const state = createInitialState();
 		state.query = "astro";
-		state.results = [{ url: "/blog/a/", excerpt: "e", meta: { title: "A" } }];
+		setGroups(state, [
+			{ id: "content", label: "", items: [command("content:/blog/a")] },
+		]);
 		state.isSearching = true;
-		state.selectedIndex = 2;
 
 		resetState(state);
 
 		expect(state).toEqual(createInitialState());
+	});
+});
+
+describe("pagefindResultsToGroup", () => {
+	it("maps pagefind results to content command items", () => {
+		const group = pagefindResultsToGroup([
+			{
+				url: "/dist/blog/a/",
+				excerpt: "<mark>A</mark>",
+				meta: { title: "A" },
+			},
+		]);
+
+		expect(group.items[0]).toMatchObject({
+			id: "content:0:/blog/a",
+			kind: "content",
+			label: "A",
+			subtitle: "<mark>A</mark>",
+			href: "/blog/a",
+		});
 	});
 });
 

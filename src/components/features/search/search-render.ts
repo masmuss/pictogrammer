@@ -1,5 +1,6 @@
 import { MIN_QUERY_LENGTH } from "@/lib/search/constants";
 import { escapeHtml } from "./html";
+import type { CommandGroup } from "./search-commands";
 import { renderResultItem } from "./search-results";
 import type { SearchState } from "./search-state";
 
@@ -65,18 +66,11 @@ export class SearchRenderer {
 		requestAnimationFrame(() => this.el.input?.focus());
 	}
 
-	getResultHref(index: number): string | null {
-		return (
-			this.el.list?.querySelector<HTMLAnchorElement>(`[data-index="${index}"]`)
-				?.href ?? null
-		);
-	}
-
 	render(state: SearchState): void {
 		this.el.spinner?.classList.toggle("hidden", !state.isSearching);
 
-		if (state.results.length > 0) {
-			this.renderResults(state);
+		if (state.flatItems.length > 0) {
+			this.renderGroups(state);
 		} else if (state.query.trim().length >= MIN_QUERY_LENGTH) {
 			this.renderEmpty(state);
 		} else {
@@ -84,21 +78,33 @@ export class SearchRenderer {
 		}
 	}
 
-	private renderResults(state: SearchState): void {
+	private renderGroups(state: SearchState): void {
 		this.el.hint?.classList.add("hidden");
 		this.el.empty?.classList.add("hidden");
 		this.el.list?.classList.remove("hidden");
 		this.el.status?.classList.remove("hidden");
 		if (this.el.count) {
-			this.el.count.textContent = `${state.results.length} results found`;
+			this.el.count.textContent = `${state.flatItems.length} results found`;
 		}
 
 		if (this.el.list) {
-			this.el.list.innerHTML = state.results
-				.map((r, i) => renderResultItem(r, i, state.selectedIndex))
+			this.el.list.innerHTML = state.groups
+				.filter((group) => group.items.length > 0)
+				.map((group) => this.renderGroup(group, state.activeId))
 				.join("");
 			this.scrollSelectedIntoView();
 		}
+	}
+
+	private renderGroup(group: CommandGroup, activeId: string | null): string {
+		const header = group.label
+			? `<div class="text-muted-foreground px-3 pt-2 pb-1 text-xs font-medium tracking-wider uppercase">${escapeHtml(group.label)}</div>`
+			: "";
+		const items = group.items
+			.map((item) => renderResultItem(item, item.id === activeId))
+			.join("");
+
+		return `${header}${items}`;
 	}
 
 	private scrollSelectedIntoView(): void {
