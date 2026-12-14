@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { CommandItem } from "@/components/features/search/search-commands";
 import { pagefindResultsToGroup } from "@/components/features/search/search-content";
+import { renderCommandIcon } from "@/components/features/search/search-icons";
 import {
 	createInitialState,
 	getActiveItem,
@@ -108,6 +109,20 @@ describe("pagefindResultsToGroup", () => {
 			subtitle: "<mark>A</mark>",
 			href: "/blog/a",
 		});
+	});
+});
+
+describe("renderCommandIcon", () => {
+	it("renders a phosphor svg for a known icon", () => {
+		const svg = renderCommandIcon("house");
+
+		expect(svg).toContain("<svg");
+		expect(svg).toContain('viewBox="0 0 256 256"');
+	});
+
+	it("renders nothing for an unknown or missing icon", () => {
+		expect(renderCommandIcon("missing")).toBe("");
+		expect(renderCommandIcon()).toBe("");
 	});
 });
 

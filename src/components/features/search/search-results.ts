@@ -1,26 +1,34 @@
 import { escapeHtml, sanitizeExcerpt } from "./html";
 import type { CommandItem } from "./search-commands";
+import { renderCommandIcon } from "./search-icons";
 
 export function renderResultItem(item: CommandItem, selected: boolean): string {
+	const subtitle = item.subtitle
+		? `<p class="text-muted-foreground mt-1 line-clamp-2 text-xs">${
+				item.kind === "content"
+					? sanitizeExcerpt(item.subtitle)
+					: escapeHtml(item.subtitle)
+			}</p>`
+		: "";
+
 	return `
       <a href="${escapeHtml(item.href ?? "#")}"
          data-search-result
          data-command-id="${escapeHtml(item.id)}"
-         class="group block rounded-lg p-3 transition-colors ${
-						selected ? "bg-muted ring-border ring-1" : "hover:bg-muted"
-					}"
+         class="group aria-selected:bg-muted aria-selected:ring-border block rounded-lg p-3 transition-[background-color,box-shadow] duration-150 ease-out hover:bg-muted aria-selected:ring-1 motion-reduce:transition-none"
          role="option"
          aria-selected="${selected}"
       >
-        <div class="flex items-center justify-between">
-          <h3 class="text-sm font-semibold ${
-						selected ? "text-primary" : "group-hover:text-primary"
-					}">${escapeHtml(item.label)}</h3>
-          <svg class="text-muted-foreground h-4 w-4 transition-transform ${
-						selected ? "translate-x-1" : "group-hover:translate-x-1"
-					}" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex min-w-0 items-center gap-2">
+            ${renderCommandIcon(item.icon)}
+            <h3 class="group-aria-selected:text-primary truncate text-sm font-semibold transition-colors duration-150 group-hover:text-primary motion-reduce:transition-none">${escapeHtml(item.label)}</h3>
+          </div>
+          <span class="text-muted-foreground group-aria-selected:opacity-100 opacity-0 transition-opacity duration-150 group-hover:opacity-100 motion-reduce:transition-none">
+            ${renderCommandIcon("key-return")}
+          </span>
         </div>
-        <p class="text-muted-foreground mt-1 line-clamp-2 text-xs">${sanitizeExcerpt(item.subtitle ?? "")}</p>
+        ${subtitle}
       </a>
     `;
 }

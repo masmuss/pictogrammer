@@ -5,6 +5,11 @@ import {
 	searchPagefind,
 } from "@/lib/search/pagefind";
 import { pagefindResultsToGroup } from "./search-content";
+import {
+	createDefaultGroups,
+	readSearchResources,
+	type SearchResources,
+} from "./search-registry";
 import { SearchRenderer } from "./search-render";
 import {
 	createInitialState,
@@ -21,12 +26,14 @@ class SearchController {
 	private debounceTimer: ReturnType<typeof setTimeout> | null = null;
 	private initPromise: Promise<PagefindModule> | null = null;
 	private readonly renderer: SearchRenderer;
+	private readonly resources: SearchResources;
 
 	constructor(
 		private readonly dialogRoot: HTMLElement,
 		private readonly trigger: HTMLElement | null,
 	) {
 		this.renderer = new SearchRenderer(dialogRoot);
+		this.resources = readSearchResources(document);
 	}
 
 	public init() {
@@ -62,8 +69,10 @@ class SearchController {
 		const detail = (e as CustomEvent<{ open?: boolean }>).detail;
 		this.isOpen = detail?.open ?? false;
 		if (this.isOpen) {
+			this.showDefaultGroups();
 			this.renderer.focusInput();
 		} else {
+			if (this.renderer.inputEl) this.renderer.inputEl.value = "";
 			resetState(this.state);
 			this.render();
 		}
@@ -89,7 +98,7 @@ class SearchController {
 		const id = item.getAttribute("data-command-id");
 		if (id && id !== this.state.activeId) {
 			this.state.activeId = id;
-			this.render();
+			this.renderer.updateSelection(id);
 		}
 	};
 
@@ -151,14 +160,20 @@ class SearchController {
 		this.renderer.render(this.state);
 	}
 
+	private showDefaultGroups() {
+		setGroups(this.state, createDefaultGroups(this.resources));
+		this.render();
+	}
+
 	private handleSearch() {
 		const trimmed = this.state.query.trim();
 		const requestId = ++this.searchRequestId;
 
 		if (trimmed.length < MIN_QUERY_LENGTH) {
 			this.clearDebounce();
-			resetState(this.state);
-			this.render();
+			this.state.query = trimmed;
+			this.state.isSearching = false;
+			this.showDefaultGroups();
 			return;
 		}
 
@@ -233,7 +248,7 @@ class SearchController {
 				: (currentIndex + direction + total) % total;
 
 		this.state.activeId = this.state.flatItems[nextIndex]?.id ?? null;
-		this.render();
+		this.renderer.updateSelection(this.state.activeId);
 	}
 
 	private activateActiveItem() {

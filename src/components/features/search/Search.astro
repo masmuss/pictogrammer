@@ -3,6 +3,84 @@ import { Icon } from "astro-icon/components";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
+import { getAllPosts, getAllProjects } from "@/lib/contents";
+import { getPostUrl } from "@/lib/utils/post-route";
+import type { CommandItem } from "./search-commands";
+
+const pages: CommandItem[] = [
+	{ id: "page:home", kind: "page", label: "Home", icon: "house", href: "/" },
+	{ id: "page:about", kind: "page", label: "About", icon: "user", href: "/about" },
+	{
+		id: "page:blog",
+		kind: "page",
+		label: "Blog",
+		icon: "article",
+		href: "/blog",
+	},
+	{
+		id: "page:projects",
+		kind: "page",
+		label: "Projects",
+		icon: "folder",
+		href: "/projects",
+	},
+	{ id: "page:now", kind: "page", label: "Now", icon: "clock", href: "/now" },
+	{
+		id: "page:reading-list",
+		kind: "page",
+		label: "Reading List",
+		icon: "book-open",
+		href: "/reading-list",
+	},
+	{
+		id: "page:tools",
+		kind: "page",
+		label: "Tools",
+		icon: "wrench",
+		href: "/tools",
+	},
+	{
+		id: "page:colophon",
+		kind: "page",
+		label: "Colophon",
+		icon: "palette",
+		href: "/colophon",
+	},
+	{
+		id: "page:legal",
+		kind: "page",
+		label: "Legal",
+		icon: "scales",
+		href: "/legal",
+	},
+];
+
+const posts: CommandItem[] = (await getAllPosts(5)).map((post) => ({
+	id: `post:${post.id}`,
+	kind: "post",
+	label: post.data.title,
+	icon: "article",
+	href: getPostUrl(post),
+}));
+
+const projects: CommandItem[] = (await getAllProjects())
+	.slice(0, 6)
+	.map((project, index) => ({
+		id: `project:${index}:${project.text}`,
+		kind: "project",
+		label: project.text,
+		icon: "git-branch",
+		href:
+			project.liveHref ??
+			project.repoHref ??
+			project.href ??
+			"/projects",
+	}));
+
+const resourcesJson = JSON.stringify({ pages, posts, projects }).replace(
+	/</g,
+	"\\u003c",
+);
 ---
 
 <!-- Trigger Button -->
@@ -27,10 +105,14 @@ import { Kbd, KbdGroup } from "@/components/ui/kbd";
 
 <!-- Dialog -->
 <Dialog id="search-dialog" closeOnEscape lockScroll>
+	<script
+		type="application/json"
+		data-search-commands
+		set:html={resourcesJson}></script>
 	<DialogContent
 		showCloseButton={false}
 		aria-label="Search"
-		class="gap-0 overflow-hidden p-0 sm:max-w-2xl md:max-w-3xl lg:max-w-4xl"
+		class="max-w-2xl gap-0 overflow-hidden p-0"
 	>
 		<div class="border-border relative flex items-center border-b px-4">
 			<Icon
