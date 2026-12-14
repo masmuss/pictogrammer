@@ -66,6 +66,20 @@ export class SearchRenderer {
 		requestAnimationFrame(() => this.el.input?.focus());
 	}
 
+	updateSelection(activeId: string | null): void {
+		const items = this.el.list?.querySelectorAll<HTMLElement>(
+			"[data-search-result]",
+		);
+		if (!items) return;
+
+		for (const item of items) {
+			const selected = item.getAttribute("data-command-id") === activeId;
+			item.setAttribute("aria-selected", String(selected));
+		}
+
+		this.scrollSelectedIntoView();
+	}
+
 	render(state: SearchState): void {
 		this.el.spinner?.classList.toggle("hidden", !state.isSearching);
 

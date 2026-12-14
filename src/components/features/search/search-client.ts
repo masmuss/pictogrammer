@@ -98,7 +98,7 @@ class SearchController {
 		const id = item.getAttribute("data-command-id");
 		if (id && id !== this.state.activeId) {
 			this.state.activeId = id;
-			this.render();
+			this.renderer.updateSelection(id);
 		}
 	};
 
@@ -248,7 +248,7 @@ class SearchController {
 				: (currentIndex + direction + total) % total;
 
 		this.state.activeId = this.state.flatItems[nextIndex]?.id ?? null;
-		this.render();
+		this.renderer.updateSelection(this.state.activeId);
 	}
 
 	private activateActiveItem() {
