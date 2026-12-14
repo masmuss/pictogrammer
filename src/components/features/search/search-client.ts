@@ -167,7 +167,7 @@ class SearchController {
 	}
 
 	private openSearch() {
-		this.loadPagefind();
+		void this.loadPagefind();
 		this.emit("open");
 	}
 
@@ -250,7 +250,7 @@ class SearchController {
 		this.applyGroups();
 
 		this.debounceTimer = setTimeout(() => {
-			this.executeSearch(parsed.needle, requestId);
+			void this.executeSearch(parsed.needle, requestId);
 		}, SEARCH_DEBOUNCE_MS);
 	}
 
