@@ -3,6 +3,10 @@ import type { CommandItem } from "./search-commands";
 import { renderCommandIcon } from "./search-icons";
 
 export function renderResultItem(item: CommandItem, selected: boolean): string {
+	const tag = item.href ? "a" : "button";
+	const target = item.href
+		? `href="${escapeHtml(item.href)}"`
+		: 'type="button"';
 	const subtitle = item.subtitle
 		? `<p class="text-muted-foreground mt-1 line-clamp-2 text-xs">${
 				item.kind === "content"
@@ -12,10 +16,10 @@ export function renderResultItem(item: CommandItem, selected: boolean): string {
 		: "";
 
 	return `
-      <a href="${escapeHtml(item.href ?? "#")}"
+      <${tag} ${target}
          data-search-result
          data-command-id="${escapeHtml(item.id)}"
-         class="group aria-selected:bg-muted aria-selected:ring-border block rounded-lg p-3 transition-[background-color,box-shadow] duration-150 ease-out hover:bg-muted aria-selected:ring-1 motion-reduce:transition-none"
+         class="group aria-selected:bg-muted aria-selected:ring-border block w-full rounded-lg p-3 text-left transition-[background-color,box-shadow] duration-150 ease-out hover:bg-muted aria-selected:ring-1 motion-reduce:transition-none"
          role="option"
          aria-selected="${selected}"
       >
@@ -29,6 +33,6 @@ export function renderResultItem(item: CommandItem, selected: boolean): string {
           </span>
         </div>
         ${subtitle}
-      </a>
+      </${tag}>
     `;
 }

@@ -4,6 +4,8 @@ import {
 	type PagefindModule,
 	searchPagefind,
 } from "@/lib/search/pagefind";
+import { createActionGroup } from "./search-actions";
+import type { CommandItem } from "./search-commands";
 import { pagefindResultsToGroup } from "./search-content";
 import {
 	createDefaultGroups,
@@ -43,6 +45,7 @@ class SearchController {
 		this.renderer.escBtnEl?.addEventListener("click", this.onCloseButtonClick);
 		this.renderer.inputEl?.addEventListener("input", this.onInput);
 		this.renderer.listEl?.addEventListener("mouseover", this.onListMouseover);
+		this.renderer.listEl?.addEventListener("click", this.onListClick);
 		window.__openSearch = () => this.openSearch();
 		window.__closeSearch = () => this.closeSearch();
 	}
@@ -60,6 +63,7 @@ class SearchController {
 			"mouseover",
 			this.onListMouseover,
 		);
+		this.renderer.listEl?.removeEventListener("click", this.onListClick);
 		if (this.debounceTimer) clearTimeout(this.debounceTimer);
 		delete window.__openSearch;
 		delete window.__closeSearch;
@@ -100,6 +104,18 @@ class SearchController {
 			this.state.activeId = id;
 			this.renderer.updateSelection(id);
 		}
+	};
+
+	private onListClick = (e: MouseEvent) => {
+		const element = (e.target as HTMLElement).closest("[data-search-result]");
+		const id = element?.getAttribute("data-command-id");
+		const item = this.state.flatItems.find((entry) => entry.id === id);
+		if (!item || item.href) return;
+
+		e.preventDefault();
+		this.state.activeId = item.id;
+		this.renderer.updateSelection(item.id);
+		void this.runAction(item);
 	};
 
 	private onKeydown = (e: KeyboardEvent) => {
@@ -161,7 +177,10 @@ class SearchController {
 	}
 
 	private showDefaultGroups() {
-		setGroups(this.state, createDefaultGroups(this.resources));
+		setGroups(this.state, [
+			...createDefaultGroups(this.resources),
+			createActionGroup(),
+		]);
 		this.render();
 	}
 
@@ -261,7 +280,19 @@ class SearchController {
 			return;
 		}
 
-		item.run?.();
+		void this.runAction(item);
+	}
+
+	private async runAction(item: CommandItem) {
+		try {
+			const message = await item.run?.();
+			if (typeof message === "string") {
+				this.renderer.showFeedback(message);
+			}
+		} catch (error) {
+			console.error("Command failed", error);
+			this.renderer.showFeedback("Action failed");
+		}
 	}
 }
 
