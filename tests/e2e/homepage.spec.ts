@@ -62,21 +62,6 @@ test("theme toggle changes mode", async ({ page }) => {
 test("search modal supports open, close, no-results, and keyboard navigation", async ({
 	page,
 }) => {
-	await page.addInitScript(() => {
-		localStorage.setItem(
-			"search:recent",
-			JSON.stringify([
-				{
-					id: "page:about",
-					kind: "page",
-					label: "About",
-					icon: "user",
-					href: "/about",
-				},
-			]),
-		);
-	});
-
 	await page.goto("/");
 
 	const searchTrigger = page.locator('button[aria-label="Search"]');
@@ -91,7 +76,6 @@ test("search modal supports open, close, no-results, and keyboard navigation", a
 	await expect(searchInput).toBeFocused();
 
 	await expect(modal.getByText("Pages", { exact: true })).toBeVisible();
-	await expect(modal.getByText("Recent", { exact: true })).toBeVisible();
 	await expect(modal.locator("[data-search-result]").first()).toBeVisible();
 
 	await expect(searchInput).toHaveAttribute("role", "combobox");
@@ -134,4 +118,43 @@ test("search modal supports open, close, no-results, and keyboard navigation", a
 	// Verify navigation occurred by checking that the URL changed
 	await page.waitForURL((url) => url.href !== initialURL);
 	expect(page.url()).not.toBe(initialURL);
+
+	await page.waitForFunction(() => typeof window.__openSearch === "function");
+	await page.locator('button[aria-label="Search"]').click();
+	await expect(page.getByText("Recent", { exact: true })).toBeVisible();
+});
+
+test("search modal navigates with arrow keys", async ({ page }) => {
+	await page.goto("/");
+	await page.locator('button[aria-label="Search"]').click();
+	await expect(
+		page
+			.locator('[data-slot="dialog-content"]')
+			.filter({ hasText: "Pagefind" }),
+	).toBeVisible();
+
+	await page.keyboard.press("ArrowDown");
+	await page.keyboard.press("Enter");
+
+	await page.waitForURL("**/about");
+});
+
+test("search modal runs the theme action", async ({ page }) => {
+	await page.goto("/");
+	await page.locator('button[aria-label="Search"]').click();
+
+	const modal = page
+		.locator('[data-slot="dialog-content"]')
+		.filter({ hasText: "Pagefind" });
+	await expect(modal).toBeVisible();
+
+	const html = page.locator("html");
+	const wasDark = await html.evaluate((el) => el.classList.contains("dark"));
+
+	await modal.getByRole("option", { name: "Toggle theme" }).click();
+
+	await expect(modal.getByText(/Dark mode|Light mode/)).toBeVisible();
+	expect(await html.evaluate((el) => el.classList.contains("dark"))).toBe(
+		!wasDark,
+	);
 });
