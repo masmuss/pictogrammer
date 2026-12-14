@@ -7,7 +7,8 @@ import {
 import { createActionGroup } from "./search-actions";
 import type { CommandGroup, CommandItem } from "./search-commands";
 import { pagefindResultsToGroup } from "./search-content";
-import { matchCommandGroups } from "./search-matcher";
+import { matchCommandGroups, parseSearchQuery } from "./search-matcher";
+import { createRecentGroup, readRecents, saveRecent } from "./search-recents";
 import {
 	createDefaultGroups,
 	readSearchResources,
@@ -114,7 +115,12 @@ class SearchController {
 		const element = (e.target as HTMLElement).closest("[data-search-result]");
 		const id = element?.getAttribute("data-command-id");
 		const item = this.state.flatItems.find((entry) => entry.id === id);
-		if (!item || item.href) return;
+		if (!item) return;
+
+		if (item.href) {
+			saveRecent(localStorage, item);
+			return;
+		}
 
 		e.preventDefault();
 		this.state.activeId = item.id;
@@ -201,27 +207,36 @@ class SearchController {
 
 	private showDefaultGroups() {
 		this.clearCommandState();
-		setGroups(this.state, this.staticGroups());
+
+		const groups = this.staticGroups();
+		const available = groups.flatMap((group) => group.items);
+		const recent = createRecentGroup(readRecents(localStorage), available);
+
+		setGroups(this.state, recent ? [recent, ...groups] : groups);
 		this.render();
 	}
 
 	private handleSearch() {
-		const trimmed = this.state.query.trim();
+		const parsed = parseSearchQuery(this.state.query);
 		const requestId = ++this.searchRequestId;
 
-		if (trimmed.length === 0) {
+		if (parsed.mode === "all" && parsed.needle.length === 0) {
 			this.clearDebounce();
 			this.state.isSearching = false;
 			this.showDefaultGroups();
 			return;
 		}
 
-		this.filteredStaticGroups = matchCommandGroups(
-			this.staticGroups(),
-			trimmed,
-		);
+		const baseGroups =
+			parsed.mode === "actions" ? [createActionGroup()] : this.staticGroups();
+		this.filteredStaticGroups = parsed.needle
+			? matchCommandGroups(baseGroups, parsed.needle)
+			: baseGroups;
 
-		if (trimmed.length < MIN_QUERY_LENGTH) {
+		const shouldSearchContent =
+			parsed.mode === "all" && parsed.needle.length >= MIN_QUERY_LENGTH;
+
+		if (!shouldSearchContent) {
 			this.clearDebounce();
 			this.state.isSearching = false;
 			this.contentGroup = null;
@@ -235,7 +250,7 @@ class SearchController {
 		this.applyGroups();
 
 		this.debounceTimer = setTimeout(() => {
-			this.executeSearch(trimmed, requestId);
+			this.executeSearch(parsed.needle, requestId);
 		}, SEARCH_DEBOUNCE_MS);
 	}
 
@@ -309,6 +324,7 @@ class SearchController {
 		if (!item) return;
 
 		if (item.href) {
+			saveRecent(localStorage, item);
 			window.location.href = item.href;
 			this.closeSearch();
 			return;

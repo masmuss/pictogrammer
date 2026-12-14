@@ -2,6 +2,21 @@ import type { CommandGroup, CommandItem } from "./search-commands";
 
 export const MAX_RESULTS_PER_GROUP = 5;
 
+export interface ParsedSearchQuery {
+	mode: "all" | "actions";
+	needle: string;
+}
+
+export function parseSearchQuery(query: string): ParsedSearchQuery {
+	const trimmed = query.trim();
+
+	if (trimmed.startsWith(">")) {
+		return { mode: "actions", needle: trimmed.slice(1).trim() };
+	}
+
+	return { mode: "all", needle: trimmed };
+}
+
 function normalize(value: string): string {
 	return value.trim().toLowerCase();
 }

@@ -112,7 +112,7 @@ const resourcesJson = JSON.stringify({ pages, posts, projects }).replace(
 	<DialogContent
 		showCloseButton={false}
 		aria-label="Search"
-		class="max-w-2xl gap-0 overflow-hidden p-0"
+		class="w-[calc(100%-2rem)] max-w-2xl gap-0 overflow-hidden p-0"
 	>
 		<div class="border-border relative flex items-center border-b px-4">
 			<Icon
@@ -122,6 +122,10 @@ const resourcesJson = JSON.stringify({ pages, posts, projects }).replace(
 			<input
 				data-search-input
 				type="text"
+				role="combobox"
+				aria-expanded="false"
+				aria-controls="search-listbox"
+				aria-autocomplete="list"
 				placeholder="Search projects, articles..."
 				class="placeholder:text-muted-foreground h-12 w-full bg-transparent px-4 text-sm outline-none"
 			/>
@@ -156,6 +160,7 @@ const resourcesJson = JSON.stringify({ pages, posts, projects }).replace(
 
 			<div
 				data-search-list
+				id="search-listbox"
 				class="hidden max-h-[60vh] space-y-1 overflow-y-auto p-2"
 				role="listbox"
 				aria-label="Search results"
