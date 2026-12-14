@@ -5,8 +5,9 @@ import {
 	searchPagefind,
 } from "@/lib/search/pagefind";
 import { createActionGroup } from "./search-actions";
-import type { CommandItem } from "./search-commands";
+import type { CommandGroup, CommandItem } from "./search-commands";
 import { pagefindResultsToGroup } from "./search-content";
+import { matchCommandGroups } from "./search-matcher";
 import {
 	createDefaultGroups,
 	readSearchResources,
@@ -29,6 +30,8 @@ class SearchController {
 	private initPromise: Promise<PagefindModule> | null = null;
 	private readonly renderer: SearchRenderer;
 	private readonly resources: SearchResources;
+	private filteredStaticGroups: CommandGroup[] = [];
+	private contentGroup: CommandGroup | null = null;
 
 	constructor(
 		private readonly dialogRoot: HTMLElement,
@@ -77,6 +80,7 @@ class SearchController {
 			this.renderer.focusInput();
 		} else {
 			if (this.renderer.inputEl) this.renderer.inputEl.value = "";
+			this.clearCommandState();
 			resetState(this.state);
 			this.render();
 		}
@@ -162,10 +166,16 @@ class SearchController {
 	}
 
 	private closeSearch() {
+		this.clearCommandState();
 		resetState(this.state);
 		this.clearDebounce();
 		this.render();
 		this.emit("close");
+	}
+
+	private clearCommandState() {
+		this.filteredStaticGroups = [];
+		this.contentGroup = null;
 	}
 
 	private clearDebounce() {
@@ -176,11 +186,22 @@ class SearchController {
 		this.renderer.render(this.state);
 	}
 
+	private staticGroups(): CommandGroup[] {
+		return [...createDefaultGroups(this.resources), createActionGroup()];
+	}
+
+	private applyGroups() {
+		const groups = this.contentGroup
+			? [...this.filteredStaticGroups, this.contentGroup]
+			: this.filteredStaticGroups;
+
+		setGroups(this.state, groups);
+		this.render();
+	}
+
 	private showDefaultGroups() {
-		setGroups(this.state, [
-			...createDefaultGroups(this.resources),
-			createActionGroup(),
-		]);
+		this.clearCommandState();
+		setGroups(this.state, this.staticGroups());
 		this.render();
 	}
 
@@ -188,17 +209,30 @@ class SearchController {
 		const trimmed = this.state.query.trim();
 		const requestId = ++this.searchRequestId;
 
-		if (trimmed.length < MIN_QUERY_LENGTH) {
+		if (trimmed.length === 0) {
 			this.clearDebounce();
-			this.state.query = trimmed;
 			this.state.isSearching = false;
 			this.showDefaultGroups();
 			return;
 		}
 
+		this.filteredStaticGroups = matchCommandGroups(
+			this.staticGroups(),
+			trimmed,
+		);
+
+		if (trimmed.length < MIN_QUERY_LENGTH) {
+			this.clearDebounce();
+			this.state.isSearching = false;
+			this.contentGroup = null;
+			this.applyGroups();
+			return;
+		}
+
 		this.clearDebounce();
 		this.state.isSearching = true;
-		this.render();
+		this.contentGroup = null;
+		this.applyGroups();
 
 		this.debounceTimer = setTimeout(() => {
 			this.executeSearch(trimmed, requestId);
@@ -228,14 +262,14 @@ class SearchController {
 	}
 
 	private applyResults(raw: Awaited<ReturnType<typeof searchPagefind>>) {
-		setGroups(this.state, [pagefindResultsToGroup(raw)]);
+		this.contentGroup = pagefindResultsToGroup(raw);
 	}
 
 	private finishSearch(requestId: number) {
 		if (!this.isCurrentRequest(requestId)) return;
 
 		this.state.isSearching = false;
-		this.render();
+		this.applyGroups();
 	}
 
 	private handleNavigation(e: KeyboardEvent) {

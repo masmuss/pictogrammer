@@ -103,11 +103,20 @@ export class SearchRenderer {
 
 		if (state.flatItems.length > 0) {
 			this.renderGroups(state);
+		} else if (state.isSearching) {
+			this.renderPending();
 		} else if (state.query.trim().length >= MIN_QUERY_LENGTH) {
 			this.renderEmpty(state);
 		} else {
 			this.renderHint();
 		}
+	}
+
+	private renderPending(): void {
+		this.el.hint?.classList.add("hidden");
+		this.el.empty?.classList.add("hidden");
+		this.el.list?.classList.add("hidden");
+		this.el.status?.classList.add("hidden");
 	}
 
 	private renderGroups(state: SearchState): void {

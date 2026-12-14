@@ -9,7 +9,7 @@ export function pagefindResultsToGroup(
 ): CommandGroup {
 	return {
 		id: "content",
-		label: "",
+		label: "Content",
 		items: results.map((raw, index) => {
 			const result = normalizeResultUrl(raw);
 			return {
