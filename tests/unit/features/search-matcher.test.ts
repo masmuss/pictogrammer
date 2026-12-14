@@ -6,6 +6,7 @@ import type {
 import {
 	MAX_RESULTS_PER_GROUP,
 	matchCommandGroups,
+	parseSearchQuery,
 	scoreCommand,
 } from "@/components/features/search/search-matcher";
 
@@ -44,6 +45,26 @@ describe("scoreCommand", () => {
 
 	it("returns zero when nothing matches", () => {
 		expect(scoreCommand(command("a", "Home"), "zzz")).toBe(0);
+	});
+});
+
+describe("parseSearchQuery", () => {
+	it("uses action mode for a > prefix", () => {
+		expect(parseSearchQuery("> copy")).toEqual({
+			mode: "actions",
+			needle: "copy",
+		});
+	});
+
+	it("keeps normal queries in all mode and trims them", () => {
+		expect(parseSearchQuery("  Home ")).toEqual({
+			mode: "all",
+			needle: "Home",
+		});
+	});
+
+	it("treats a bare > as action mode with an empty needle", () => {
+		expect(parseSearchQuery(">")).toEqual({ mode: "actions", needle: "" });
 	});
 });
 

@@ -71,17 +71,31 @@ export class SearchRenderer {
 	}
 
 	updateSelection(activeId: string | null): void {
+		this.syncOptions(activeId);
+		this.scrollSelectedIntoView();
+	}
+
+	private syncOptions(activeId: string | null): void {
 		const items = this.el.list?.querySelectorAll<HTMLElement>(
 			"[data-search-result]",
 		);
 		if (!items) return;
 
-		for (const item of items) {
+		let activeOptionId: string | null = null;
+		items.forEach((item, index) => {
+			const optionId = `search-option-${index}`;
+			item.id = optionId;
+
 			const selected = item.getAttribute("data-command-id") === activeId;
 			item.setAttribute("aria-selected", String(selected));
-		}
+			if (selected) activeOptionId = optionId;
+		});
 
-		this.scrollSelectedIntoView();
+		if (activeOptionId) {
+			this.el.input?.setAttribute("aria-activedescendant", activeOptionId);
+		} else {
+			this.el.input?.removeAttribute("aria-activedescendant");
+		}
 	}
 
 	showFeedback(message: string): void {
@@ -100,6 +114,10 @@ export class SearchRenderer {
 
 	render(state: SearchState): void {
 		this.el.spinner?.classList.toggle("hidden", !state.isSearching);
+		this.el.input?.setAttribute(
+			"aria-expanded",
+			String(state.flatItems.length > 0),
+		);
 
 		if (state.flatItems.length > 0) {
 			this.renderGroups(state);
@@ -135,19 +153,22 @@ export class SearchRenderer {
 				.filter((group) => group.items.length > 0)
 				.map((group) => this.renderGroup(group, state.activeId))
 				.join("");
+			this.syncOptions(state.activeId);
 			this.scrollSelectedIntoView();
 		}
 	}
 
 	private renderGroup(group: CommandGroup, activeId: string | null): string {
-		const header = group.label
-			? `<div class="text-muted-foreground px-3 pt-2 pb-1 text-xs font-medium tracking-wider uppercase">${escapeHtml(group.label)}</div>`
-			: "";
 		const items = group.items
 			.map((item) => renderResultItem(item, item.id === activeId))
 			.join("");
 
-		return `${header}${items}`;
+		if (!group.label) return items;
+
+		return `<div role="group" aria-label="${escapeHtml(group.label)}">
+			<div aria-hidden="true" class="text-muted-foreground px-3 pt-2 pb-1 text-xs font-medium tracking-wider uppercase">${escapeHtml(group.label)}</div>
+			${items}
+		</div>`;
 	}
 
 	private scrollSelectedIntoView(): void {

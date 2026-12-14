@@ -62,6 +62,21 @@ test("theme toggle changes mode", async ({ page }) => {
 test("search modal supports open, close, no-results, and keyboard navigation", async ({
 	page,
 }) => {
+	await page.addInitScript(() => {
+		localStorage.setItem(
+			"search:recent",
+			JSON.stringify([
+				{
+					id: "page:about",
+					kind: "page",
+					label: "About",
+					icon: "user",
+					href: "/about",
+				},
+			]),
+		);
+	});
+
 	await page.goto("/");
 
 	const searchTrigger = page.locator('button[aria-label="Search"]');
@@ -76,11 +91,28 @@ test("search modal supports open, close, no-results, and keyboard navigation", a
 	await expect(searchInput).toBeFocused();
 
 	await expect(modal.getByText("Pages", { exact: true })).toBeVisible();
+	await expect(modal.getByText("Recent", { exact: true })).toBeVisible();
 	await expect(modal.locator("[data-search-result]").first()).toBeVisible();
+
+	await expect(searchInput).toHaveAttribute("role", "combobox");
+	const activeDescendant = await searchInput.getAttribute(
+		"aria-activedescendant",
+	);
+	expect(activeDescendant).not.toBeNull();
+	await expect(page.locator(`#${activeDescendant}`)).toHaveAttribute(
+		"aria-selected",
+		"true",
+	);
 
 	await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
 	await modal.getByRole("option", { name: "Copy current URL" }).click();
 	await expect(modal.getByText("URL copied")).toBeVisible();
+
+	await searchInput.fill("> toggle");
+	await expect(
+		modal.getByRole("option", { name: "Toggle theme" }),
+	).toBeVisible();
+	await expect(modal.getByText("Pages", { exact: true })).not.toBeVisible();
 
 	await page.keyboard.press("Escape");
 	await expect(modal).not.toBeVisible();
