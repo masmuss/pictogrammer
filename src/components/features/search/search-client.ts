@@ -1,15 +1,17 @@
 import { MIN_QUERY_LENGTH, SEARCH_DEBOUNCE_MS } from "@/lib/search/constants";
 import {
 	loadPagefind,
-	normalizeResultUrl,
 	type PagefindModule,
 	searchPagefind,
 } from "@/lib/search/pagefind";
+import { pagefindResultsToGroup } from "./search-content";
 import { SearchRenderer } from "./search-render";
 import {
 	createInitialState,
+	getActiveItem,
 	resetState,
 	type SearchState,
+	setGroups,
 } from "./search-state";
 
 class SearchController {
@@ -84,12 +86,9 @@ class SearchController {
 		const item = (e.target as HTMLElement).closest("[data-search-result]");
 		if (!item) return;
 
-		const indexAttr = item.getAttribute("data-index");
-		if (!indexAttr) return;
-
-		const idx = Number.parseInt(indexAttr, 10);
-		if (idx !== this.state.selectedIndex) {
-			this.state.selectedIndex = idx;
+		const id = item.getAttribute("data-command-id");
+		if (id && id !== this.state.activeId) {
+			this.state.activeId = id;
 			this.render();
 		}
 	};
@@ -97,7 +96,7 @@ class SearchController {
 	private onKeydown = (e: KeyboardEvent) => {
 		this.handleGlobalToggle(e);
 
-		if (!this.isOpen || this.state.results.length === 0) return;
+		if (!this.isOpen || this.state.flatItems.length === 0) return;
 
 		this.handleNavigation(e);
 	};
@@ -195,8 +194,7 @@ class SearchController {
 	}
 
 	private applyResults(raw: Awaited<ReturnType<typeof searchPagefind>>) {
-		this.state.results = raw.map(normalizeResultUrl);
-		this.state.selectedIndex = this.state.results.length > 0 ? 0 : -1;
+		setGroups(this.state, [pagefindResultsToGroup(raw)]);
 	}
 
 	private finishSearch(requestId: number) {
@@ -210,9 +208,7 @@ class SearchController {
 		const keyActions: Record<string, () => void> = {
 			ArrowDown: () => this.navigateSelection(1),
 			ArrowUp: () => this.navigateSelection(-1),
-			Enter: () => {
-				if (this.state.selectedIndex >= 0) this.navigateToSelectedResult();
-			},
+			Enter: () => this.activateActiveItem(),
 		};
 
 		const action = keyActions[e.key];
@@ -223,18 +219,34 @@ class SearchController {
 	}
 
 	private navigateSelection(direction: number) {
-		const total = this.state.results.length;
-		this.state.selectedIndex =
-			(this.state.selectedIndex + direction + total) % total;
+		const total = this.state.flatItems.length;
+		if (total === 0) return;
+
+		const currentIndex = this.state.flatItems.findIndex(
+			(item) => item.id === this.state.activeId,
+		);
+		const nextIndex =
+			currentIndex < 0
+				? direction > 0
+					? 0
+					: total - 1
+				: (currentIndex + direction + total) % total;
+
+		this.state.activeId = this.state.flatItems[nextIndex]?.id ?? null;
 		this.render();
 	}
 
-	private navigateToSelectedResult() {
-		const href = this.renderer.getResultHref(this.state.selectedIndex);
-		if (href) {
-			window.location.href = href;
+	private activateActiveItem() {
+		const item = getActiveItem(this.state);
+		if (!item) return;
+
+		if (item.href) {
+			window.location.href = item.href;
 			this.closeSearch();
+			return;
 		}
+
+		item.run?.();
 	}
 }
 

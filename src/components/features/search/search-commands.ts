@@ -1,0 +1,22 @@
+export type CommandKind = "page" | "post" | "project" | "action" | "content";
+
+export interface CommandItem {
+	id: string;
+	kind: CommandKind;
+	label: string;
+	subtitle?: string;
+	icon?: string;
+	keywords?: string[];
+	href?: string;
+	run?: () => void;
+}
+
+export interface CommandGroup {
+	id: string;
+	label: string;
+	items: CommandItem[];
+}
+
+export function flattenGroups(groups: CommandGroup[]): CommandItem[] {
+	return groups.flatMap((group) => group.items);
+}
