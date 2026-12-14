@@ -16,8 +16,8 @@
 		"title": "Productivity",
 		"tools": [
 			{
-				"name": "Arc",
-				"description": "Browser with spatial tabs and split view"
+				"name": "Ardia",
+				"description": "Open-source Chromium browser with Arc's sidebar, Dia's polish, and uBlock Origin"
 			},
 			{
 				"name": "Mozilla Firefox",
@@ -34,6 +34,14 @@
 			{
 				"name": "Excalidraw",
 				"description": "Virtual whiteboard for drawing diagrams"
+			},
+			{
+				"name": "Jira",
+				"description": "Issue tracking and project management"
+			},
+			{
+				"name": "Slack",
+				"description": "Team communication and workspace messaging"
 			}
 		]
 	},
@@ -47,6 +55,10 @@
 			{
 				"name": "Ghostty",
 				"description": "GPU-accelerated native terminal"
+			},
+			{
+				"name": "Rex",
+				"description": "libghostty-powered terminal and multiplexer with persistent sessions"
 			},
 			{
 				"name": "Orca",
