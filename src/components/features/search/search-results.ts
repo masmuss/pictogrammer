@@ -24,7 +24,9 @@ export function renderResultItem(item: CommandItem, selected: boolean): string {
             ${renderCommandIcon(item.icon)}
             <h3 class="group-aria-selected:text-primary truncate text-sm font-semibold transition-colors duration-150 group-hover:text-primary motion-reduce:transition-none">${escapeHtml(item.label)}</h3>
           </div>
-          <svg class="text-muted-foreground group-aria-selected:translate-x-1 h-4 w-4 shrink-0 transition-transform duration-150 ease-out group-hover:translate-x-1 motion-reduce:transition-none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          <span class="text-muted-foreground group-aria-selected:opacity-100 opacity-0 transition-opacity duration-150 group-hover:opacity-100 motion-reduce:transition-none">
+            ${renderCommandIcon("key-return")}
+          </span>
         </div>
         ${subtitle}
       </a>
