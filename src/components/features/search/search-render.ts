@@ -1,8 +1,10 @@
-import { MIN_QUERY_LENGTH } from "@/lib/search/constants";
 import { escapeHtml } from "./html";
-import type { CommandGroup } from "./search-commands";
-import { renderResultItem } from "./search-results";
-import type { SearchState } from "./search-state";
+import { renderOptionItem } from "./search-item-template";
+import {
+	optionId,
+	type SearchGroupView,
+	type SearchView,
+} from "./search-view-model";
 
 interface SearchElements {
 	input: HTMLInputElement | null;
@@ -71,32 +73,8 @@ export class SearchRenderer {
 	}
 
 	updateSelection(activeIndex: number): void {
-		this.syncOptions(activeIndex);
+		this.syncSelection(optionId(activeIndex));
 		this.scrollSelectedIntoView();
-	}
-
-	private syncOptions(activeIndex: number): void {
-		const items = this.el.list?.querySelectorAll<HTMLElement>(
-			"[data-search-result]",
-		);
-		if (!items) return;
-
-		let activeOptionId: string | null = null;
-		items.forEach((item, index) => {
-			const optionId = `search-option-${index}`;
-			item.id = optionId;
-			item.setAttribute("data-option-index", String(index));
-
-			const selected = index === activeIndex;
-			item.setAttribute("aria-selected", String(selected));
-			if (selected) activeOptionId = optionId;
-		});
-
-		if (activeOptionId) {
-			this.el.input?.setAttribute("aria-activedescendant", activeOptionId);
-		} else {
-			this.el.input?.removeAttribute("aria-activedescendant");
-		}
 	}
 
 	showFeedback(message: string): void {
@@ -113,54 +91,50 @@ export class SearchRenderer {
 		}, 1600);
 	}
 
-	render(state: SearchState): void {
-		this.el.spinner?.classList.toggle("hidden", !state.isSearching);
+	render(view: SearchView): void {
+		this.el.spinner?.classList.toggle("hidden", !view.isSearching);
 		this.el.input?.setAttribute(
 			"aria-expanded",
-			String(state.flatItems.length > 0),
+			String(view.options.length > 0),
 		);
 
-		if (state.flatItems.length > 0) {
-			this.renderGroups(state);
-		} else if (state.isSearching) {
-			this.renderPending();
-		} else if (state.query.trim().length >= MIN_QUERY_LENGTH) {
-			this.renderEmpty(state);
-		} else {
-			this.renderHint();
+		switch (view.mode) {
+			case "results":
+				this.renderResults(view);
+				break;
+			case "pending":
+				this.hidePanels();
+				break;
+			case "empty":
+				this.renderEmpty(view);
+				break;
+			case "hint":
+				this.renderHint();
+				break;
 		}
 	}
 
-	private renderPending(): void {
-		this.el.hint?.classList.add("hidden");
-		this.el.empty?.classList.add("hidden");
-		this.el.list?.classList.add("hidden");
-		this.el.status?.classList.add("hidden");
-	}
-
-	private renderGroups(state: SearchState): void {
+	private renderResults(view: SearchView): void {
 		this.el.hint?.classList.add("hidden");
 		this.el.empty?.classList.add("hidden");
 		this.el.list?.classList.remove("hidden");
 
-		const isSearch = state.query.trim().length >= MIN_QUERY_LENGTH;
-		this.el.status?.classList.toggle("hidden", !isSearch);
-		if (isSearch && this.el.count) {
-			this.el.count.textContent = `${state.flatItems.length} results found`;
+		this.el.status?.classList.toggle("hidden", view.countLabel === null);
+		if (this.el.count && view.countLabel) {
+			this.el.count.textContent = view.countLabel;
 		}
 
 		if (this.el.list) {
-			this.el.list.innerHTML = state.groups
-				.filter((group) => group.items.length > 0)
+			this.el.list.innerHTML = view.groups
 				.map((group) => this.renderGroup(group))
 				.join("");
-			this.syncOptions(state.activeIndex);
+			this.syncSelection(view.activeOptionId);
 			this.scrollSelectedIntoView();
 		}
 	}
 
-	private renderGroup(group: CommandGroup): string {
-		const items = group.items.map((item) => renderResultItem(item)).join("");
+	private renderGroup(group: SearchGroupView): string {
+		const items = group.options.map(renderOptionItem).join("");
 
 		if (!group.label) return items;
 
@@ -168,6 +142,29 @@ export class SearchRenderer {
 			<div aria-hidden="true" class="text-muted-foreground px-3 pt-2 pb-1 text-xs font-medium tracking-wider uppercase">${escapeHtml(group.label)}</div>
 			${items}
 		</div>`;
+	}
+
+	private syncSelection(activeOptionId: string | null): void {
+		const items = this.el.list?.querySelectorAll<HTMLElement>(
+			"[data-search-result]",
+		);
+
+		items?.forEach((item) => {
+			item.setAttribute("aria-selected", String(item.id === activeOptionId));
+		});
+
+		if (activeOptionId) {
+			this.el.input?.setAttribute("aria-activedescendant", activeOptionId);
+		} else {
+			this.el.input?.removeAttribute("aria-activedescendant");
+		}
+	}
+
+	private hidePanels(): void {
+		this.el.hint?.classList.add("hidden");
+		this.el.empty?.classList.add("hidden");
+		this.el.list?.classList.add("hidden");
+		this.el.status?.classList.add("hidden");
 	}
 
 	private scrollSelectedIntoView(): void {
@@ -186,11 +183,11 @@ export class SearchRenderer {
 		}
 	}
 
-	private renderEmpty(state: SearchState): void {
+	private renderEmpty(view: SearchView): void {
 		this.el.hint?.classList.add("hidden");
 		this.el.empty?.classList.remove("hidden");
 		if (this.el.empty) {
-			this.el.empty.innerHTML = `<p class="text-muted-foreground">No results for "${escapeHtml(state.query)}"</p>`;
+			this.el.empty.innerHTML = `<p class="text-muted-foreground">${escapeHtml(view.emptyMessage ?? "")}</p>`;
 		}
 		this.el.list?.classList.add("hidden");
 		this.el.status?.classList.add("hidden");
