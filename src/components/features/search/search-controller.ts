@@ -25,6 +25,7 @@ import {
 	type SearchState,
 	setGroups,
 } from "./search-state";
+import { buildSearchView } from "./search-view-model";
 
 export type ActivationResult = "handled" | "close";
 
@@ -166,7 +167,7 @@ export class SearchController {
 	}
 
 	private render(): void {
-		this.renderer.render(this.state);
+		this.renderer.render(buildSearchView(this.state));
 	}
 
 	private applyGroups(): void {
