@@ -9,7 +9,7 @@ export function renderOptionItem(option: SearchOptionView): string {
 		? `href="${escapeHtml(item.href)}"`
 		: 'type="button"';
 	const subtitle = item.subtitle
-		? `<p class="text-muted-foreground mt-1 line-clamp-2 text-xs">${
+		? `<p class="text-muted-foreground mt-1 line-clamp-2 text-xs leading-snug break-words">${
 				item.kind === "content"
 					? sanitizeExcerpt(item.subtitle)
 					: escapeHtml(item.subtitle)
@@ -31,7 +31,7 @@ export function renderOptionItem(option: SearchOptionView): string {
             ${renderCommandIcon(item.icon)}
             <h3 class="group-aria-selected:text-primary truncate text-sm font-semibold transition-colors duration-150 group-hover:text-primary motion-reduce:transition-none">${escapeHtml(item.label)}</h3>
           </div>
-          <span class="text-muted-foreground group-aria-selected:opacity-100 opacity-0 transition-opacity duration-150 group-hover:opacity-100 motion-reduce:transition-none">
+          <span class="text-muted-foreground group-aria-selected:opacity-100 shrink-0 opacity-0 transition-opacity duration-150 group-hover:opacity-100 motion-reduce:transition-none">
             ${renderCommandIcon("key-return")}
           </span>
         </div>
