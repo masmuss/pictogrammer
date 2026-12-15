@@ -17,6 +17,12 @@ export interface CommandGroup {
 	items: CommandItem[];
 }
 
+export interface SearchResources {
+	pages: CommandItem[];
+	posts: CommandItem[];
+	projects: CommandItem[];
+}
+
 export function flattenGroups(groups: CommandGroup[]): CommandItem[] {
 	return groups.flatMap((group) => group.items);
 }
