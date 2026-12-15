@@ -32,7 +32,7 @@ function createStorage(initial: Record<string, string> = {}): RecentStorage {
 
 describe("staticCommandGroups", () => {
 	it("keeps content groups in order and appends actions", () => {
-		const groups = staticCommandGroups(resources);
+		const groups = staticCommandGroups(resources, createStorage());
 
 		expect(groups.map((group) => group.id)).toEqual([
 			"pages",
@@ -44,7 +44,9 @@ describe("staticCommandGroups", () => {
 
 describe("actionCommandGroups", () => {
 	it("returns only the actions group", () => {
-		expect(actionCommandGroups().map((group) => group.id)).toEqual(["actions"]);
+		expect(
+			actionCommandGroups(createStorage()).map((group) => group.id),
+		).toEqual(["actions"]);
 	});
 });
 

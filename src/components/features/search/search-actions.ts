@@ -1,5 +1,6 @@
 import siteConfig from "@/config/site";
 import type { CommandGroup, CommandItem } from "./search-commands";
+import { clearRecents, type RecentStorage } from "./search-recents";
 
 function toggleTheme(): string {
 	const isDark = document.documentElement.classList.contains("dark");
@@ -19,7 +20,7 @@ async function copyCurrentUrl(): Promise<string> {
 	return "URL copied";
 }
 
-function createActionItems(): CommandItem[] {
+function createActionItems(storage: RecentStorage): CommandItem[] {
 	const socialActions: CommandItem[] = siteConfig.socialLinks.map((link) => ({
 		id: `action:social:${link.text.toLowerCase()}`,
 		kind: "action",
@@ -44,6 +45,16 @@ function createActionItems(): CommandItem[] {
 			run: copyCurrentUrl,
 		},
 		{
+			id: "action:clear-recents",
+			kind: "action",
+			label: "Clear recent searches",
+			icon: "trash",
+			run: () => {
+				clearRecents(storage);
+				return "Recent searches cleared";
+			},
+		},
+		{
 			id: "action:rss",
 			kind: "action",
 			label: "Open RSS feed",
@@ -61,6 +72,6 @@ function createActionItems(): CommandItem[] {
 	];
 }
 
-export function createActionGroup(): CommandGroup {
-	return { id: "actions", label: "Actions", items: createActionItems() };
+export function createActionGroup(storage: RecentStorage): CommandGroup {
+	return { id: "actions", label: "Actions", items: createActionItems(storage) };
 }

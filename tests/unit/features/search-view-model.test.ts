@@ -33,7 +33,10 @@ function stateWithGroups() {
 
 describe("buildSearchView", () => {
 	it("returns hint for an empty query with no items", () => {
-		expect(buildSearchView(createInitialState()).mode).toBe("hint");
+		const view = buildSearchView(createInitialState());
+
+		expect(view.mode).toBe("hint");
+		expect(view.hasQuery).toBe(false);
 	});
 
 	it("returns pending while searching with no items", () => {
@@ -54,6 +57,7 @@ describe("buildSearchView", () => {
 		const view = buildSearchView(state);
 
 		expect(view.mode).toBe("empty");
+		expect(view.hasQuery).toBe(true);
 		expect(view.emptyMessage).toBe('No results for "zzz"');
 	});
 

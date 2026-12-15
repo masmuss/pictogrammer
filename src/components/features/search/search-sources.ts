@@ -9,19 +9,20 @@ import { createDefaultGroups } from "./search-registry";
 
 export function staticCommandGroups(
 	resources: SearchResources,
+	storage: RecentStorage,
 ): CommandGroup[] {
-	return [...createDefaultGroups(resources), createActionGroup()];
+	return [...createDefaultGroups(resources), createActionGroup(storage)];
 }
 
-export function actionCommandGroups(): CommandGroup[] {
-	return [createActionGroup()];
+export function actionCommandGroups(storage: RecentStorage): CommandGroup[] {
+	return [createActionGroup(storage)];
 }
 
 export function defaultCommandGroups(
 	resources: SearchResources,
 	storage: RecentStorage,
 ): CommandGroup[] {
-	const groups = staticCommandGroups(resources);
+	const groups = staticCommandGroups(resources, storage);
 	const available = groups.flatMap((group) => group.items);
 	const recent = createRecentGroup(readRecents(storage), available);
 

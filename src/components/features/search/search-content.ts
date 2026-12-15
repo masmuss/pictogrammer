@@ -4,6 +4,10 @@ import {
 } from "@/lib/search/pagefind";
 import type { CommandGroup } from "./search-commands";
 
+function normalizeExcerpt(excerpt: string): string {
+	return excerpt.replace(/\s+/g, " ").trim();
+}
+
 export function pagefindResultsToGroup(
 	results: PagefindResultData[],
 ): CommandGroup {
@@ -16,7 +20,7 @@ export function pagefindResultsToGroup(
 				id: `content:${index}:${result.url}`,
 				kind: "content",
 				label: result.meta.title,
-				subtitle: result.excerpt,
+				subtitle: normalizeExcerpt(result.excerpt),
 				icon: "file-text",
 				href: result.url,
 			};

@@ -67,6 +67,14 @@ export function saveRecent(storage: RecentStorage, item: CommandItem): void {
 	}
 }
 
+export function clearRecents(storage: RecentStorage): void {
+	try {
+		storage.setItem(STORAGE_KEY, "[]");
+	} catch {
+		// Storage can be unavailable (private mode, quota); recents are optional.
+	}
+}
+
 export function resolveRecents(
 	entries: RecentEntry[],
 	available: CommandItem[],

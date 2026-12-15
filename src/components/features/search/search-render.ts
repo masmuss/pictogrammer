@@ -1,4 +1,5 @@
 import { escapeHtml } from "./html";
+import { renderCommandIcon } from "./search-icons";
 import { renderOptionItem } from "./search-item-template";
 import {
 	optionId,
@@ -16,6 +17,7 @@ interface SearchElements {
 	spinner: HTMLDivElement | null;
 	escBtn: HTMLButtonElement | null;
 	feedback: HTMLSpanElement | null;
+	inputIcon: HTMLSpanElement | null;
 }
 
 function queryElements(content: HTMLElement | null): SearchElements {
@@ -29,6 +31,7 @@ function queryElements(content: HTMLElement | null): SearchElements {
 		spinner: null,
 		escBtn: null,
 		feedback: null,
+		inputIcon: null,
 	};
 	if (!content) return empty;
 
@@ -42,6 +45,9 @@ function queryElements(content: HTMLElement | null): SearchElements {
 		spinner: content.querySelector<HTMLDivElement>("[data-search-spinner]"),
 		escBtn: content.querySelector<HTMLButtonElement>("[data-search-esc]"),
 		feedback: content.querySelector<HTMLSpanElement>("[data-search-feedback]"),
+		inputIcon: content.querySelector<HTMLSpanElement>(
+			"[data-search-input-icon]",
+		),
 	};
 }
 
@@ -97,6 +103,7 @@ export class SearchRenderer {
 			"aria-expanded",
 			String(view.options.length > 0),
 		);
+		this.renderInputIcon(view.hasQuery);
 
 		switch (view.mode) {
 			case "results":
@@ -131,6 +138,15 @@ export class SearchRenderer {
 			this.syncSelection(view.activeOptionId);
 			this.scrollSelectedIntoView();
 		}
+	}
+
+	private renderInputIcon(hasQuery: boolean): void {
+		const el = this.el.inputIcon;
+		if (!el) return;
+
+		const name = hasQuery ? "magnifying-glass" : "command";
+		el.dataset.icon = name;
+		el.innerHTML = renderCommandIcon(name, "h-5 w-5 shrink-0");
 	}
 
 	private renderGroup(group: SearchGroupView): string {

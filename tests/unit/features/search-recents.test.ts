@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { CommandItem } from "@/components/features/search/search-commands";
 import {
+	clearRecents,
 	createRecentGroup,
 	mergeRecent,
 	type RecentStorage,
@@ -78,6 +79,15 @@ describe("saveRecent", () => {
 		saveRecent(storage, command("page:home", "Home"));
 
 		expect(readRecents(storage)[0]?.id).toBe("page:home");
+	});
+
+	it("clears stored recents", () => {
+		const storage = createStorage();
+		saveRecent(storage, command("page:home", "Home"));
+
+		clearRecents(storage);
+
+		expect(readRecents(storage)).toEqual([]);
 	});
 });
 
