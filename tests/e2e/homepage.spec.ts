@@ -124,6 +124,39 @@ test("search modal supports open, close, no-results, and keyboard navigation", a
 	await expect(page.getByText("Recent", { exact: true })).toBeVisible();
 });
 
+test("search keyboard navigation keeps moving past duplicate recent items", async ({
+	page,
+}) => {
+	await page.addInitScript(() => {
+		localStorage.setItem(
+			"search:recent",
+			JSON.stringify([
+				{
+					id: "page:about",
+					kind: "page",
+					label: "About",
+					icon: "user",
+					href: "/about",
+				},
+			]),
+		);
+	});
+
+	await page.goto("/");
+	await page.locator('button[aria-label="Search"]').click();
+
+	const selected = page.locator('[data-search-result][aria-selected="true"]');
+	await expect(selected).toContainText("About");
+
+	const labels: string[] = [];
+	for (let i = 0; i < 4; i++) {
+		await page.keyboard.press("ArrowDown");
+		labels.push((await selected.locator("h3").textContent()) ?? "");
+	}
+
+	expect(labels).toEqual(["Home", "About", "Blog", "Projects"]);
+});
+
 test("search modal navigates with arrow keys", async ({ page }) => {
 	await page.goto("/");
 	await page.locator('button[aria-label="Search"]').click();

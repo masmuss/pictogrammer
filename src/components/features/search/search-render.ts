@@ -70,12 +70,12 @@ export class SearchRenderer {
 		requestAnimationFrame(() => this.el.input?.focus());
 	}
 
-	updateSelection(activeId: string | null): void {
-		this.syncOptions(activeId);
+	updateSelection(activeIndex: number): void {
+		this.syncOptions(activeIndex);
 		this.scrollSelectedIntoView();
 	}
 
-	private syncOptions(activeId: string | null): void {
+	private syncOptions(activeIndex: number): void {
 		const items = this.el.list?.querySelectorAll<HTMLElement>(
 			"[data-search-result]",
 		);
@@ -85,8 +85,9 @@ export class SearchRenderer {
 		items.forEach((item, index) => {
 			const optionId = `search-option-${index}`;
 			item.id = optionId;
+			item.setAttribute("data-option-index", String(index));
 
-			const selected = item.getAttribute("data-command-id") === activeId;
+			const selected = index === activeIndex;
 			item.setAttribute("aria-selected", String(selected));
 			if (selected) activeOptionId = optionId;
 		});
@@ -151,17 +152,15 @@ export class SearchRenderer {
 		if (this.el.list) {
 			this.el.list.innerHTML = state.groups
 				.filter((group) => group.items.length > 0)
-				.map((group) => this.renderGroup(group, state.activeId))
+				.map((group) => this.renderGroup(group))
 				.join("");
-			this.syncOptions(state.activeId);
+			this.syncOptions(state.activeIndex);
 			this.scrollSelectedIntoView();
 		}
 	}
 
-	private renderGroup(group: CommandGroup, activeId: string | null): string {
-		const items = group.items
-			.map((item) => renderResultItem(item, item.id === activeId))
-			.join("");
+	private renderGroup(group: CommandGroup): string {
+		const items = group.items.map((item) => renderResultItem(item)).join("");
 
 		if (!group.label) return items;
 

@@ -22,7 +22,7 @@ describe("createInitialState", () => {
 			groups: [],
 			flatItems: [],
 			isSearching: false,
-			activeId: null,
+			activeIndex: -1,
 		});
 	});
 });
@@ -45,22 +45,22 @@ describe("setGroups", () => {
 			"page:about",
 			"action:theme",
 		]);
-		expect(state.activeId).toBe("page:home");
+		expect(state.activeIndex).toBe(0);
 	});
 
 	it("clears the selection when there are no items", () => {
 		const state = createInitialState();
-		state.activeId = "stale";
+		state.activeIndex = 2;
 
 		setGroups(state, []);
 
 		expect(state.flatItems).toEqual([]);
-		expect(state.activeId).toBeNull();
+		expect(state.activeIndex).toBe(-1);
 	});
 });
 
 describe("getActiveItem", () => {
-	it("returns the item matching the active id", () => {
+	it("returns the item at the active index", () => {
 		const state = createInitialState();
 		setGroups(state, [
 			{ id: "pages", label: "Pages", items: [command("page:home")] },
@@ -69,9 +69,25 @@ describe("getActiveItem", () => {
 		expect(getActiveItem(state)?.id).toBe("page:home");
 	});
 
-	it("returns null when the active id is missing", () => {
+	it("uses the index when ids repeat across groups", () => {
 		const state = createInitialState();
-		state.activeId = "missing";
+		setGroups(state, [
+			{ id: "recent", label: "Recent", items: [command("page:about")] },
+			{
+				id: "pages",
+				label: "Pages",
+				items: [command("page:home"), command("page:about")],
+			},
+		]);
+		state.activeIndex = 2;
+
+		const pagesAbout = state.groups[1]?.items[1] ?? null;
+		expect(getActiveItem(state)).toBe(pagesAbout);
+	});
+
+	it("returns null when the active index is out of range", () => {
+		const state = createInitialState();
+		state.activeIndex = 99;
 
 		expect(getActiveItem(state)).toBeNull();
 	});

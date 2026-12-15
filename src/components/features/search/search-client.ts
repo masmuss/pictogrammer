@@ -104,10 +104,10 @@ class SearchController {
 		const item = (e.target as HTMLElement).closest("[data-search-result]");
 		if (!item) return;
 
-		const id = item.getAttribute("data-command-id");
-		if (id && id !== this.state.activeId) {
-			this.state.activeId = id;
-			this.renderer.updateSelection(id);
+		const index = Number(item.getAttribute("data-option-index"));
+		if (Number.isInteger(index) && index !== this.state.activeIndex) {
+			this.state.activeIndex = index;
+			this.renderer.updateSelection(index);
 		}
 	};
 
@@ -123,8 +123,11 @@ class SearchController {
 		}
 
 		e.preventDefault();
-		this.state.activeId = item.id;
-		this.renderer.updateSelection(item.id);
+		const index = Number(element?.getAttribute("data-option-index"));
+		if (Number.isInteger(index)) {
+			this.state.activeIndex = index;
+			this.renderer.updateSelection(index);
+		}
 		void this.runAction(item);
 	};
 
@@ -305,9 +308,7 @@ class SearchController {
 		const total = this.state.flatItems.length;
 		if (total === 0) return;
 
-		const currentIndex = this.state.flatItems.findIndex(
-			(item) => item.id === this.state.activeId,
-		);
+		const currentIndex = this.state.activeIndex;
 		const nextIndex =
 			currentIndex < 0
 				? direction > 0
@@ -315,8 +316,8 @@ class SearchController {
 					: total - 1
 				: (currentIndex + direction + total) % total;
 
-		this.state.activeId = this.state.flatItems[nextIndex]?.id ?? null;
-		this.renderer.updateSelection(this.state.activeId);
+		this.state.activeIndex = nextIndex;
+		this.renderer.updateSelection(nextIndex);
 	}
 
 	private activateActiveItem() {
