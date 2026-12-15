@@ -1,10 +1,4 @@
-import type { CommandGroup, CommandItem } from "./search-commands";
-
-export interface SearchResources {
-	pages: CommandItem[];
-	posts: CommandItem[];
-	projects: CommandItem[];
-}
+import type { CommandGroup, SearchResources } from "./search-commands";
 
 const EMPTY_RESOURCES: SearchResources = {
 	pages: [],
