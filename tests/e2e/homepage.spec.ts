@@ -191,3 +191,49 @@ test("search modal runs the theme action", async ({ page }) => {
 		!wasDark,
 	);
 });
+
+test("search dialog keeps side gutters on mobile", async ({ page }) => {
+	await page.setViewportSize({ width: 375, height: 667 });
+	await page.goto("/");
+	await page.locator('button[aria-label="Search"]').click();
+
+	const modal = page
+		.locator('[data-slot="dialog-content"]')
+		.filter({ has: page.locator("[data-search-input]") });
+	await expect(modal).toBeVisible();
+
+	const box = await modal.boundingBox();
+	expect(box).not.toBeNull();
+	expect(box?.x).toBeGreaterThanOrEqual(15);
+	expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(375 - 15);
+});
+
+test("search clears recent items from the action panel", async ({ page }) => {
+	await page.addInitScript(() => {
+		localStorage.setItem(
+			"search:recent",
+			JSON.stringify([
+				{
+					id: "page:about",
+					kind: "page",
+					label: "About",
+					icon: "user",
+					href: "/about",
+				},
+			]),
+		);
+	});
+
+	await page.goto("/");
+	await page.locator('button[aria-label="Search"]').click();
+
+	const modal = page
+		.locator('[data-slot="dialog-content"]')
+		.filter({ has: page.locator("[data-search-input]") });
+	await expect(modal.getByText("Recent", { exact: true })).toBeVisible();
+
+	await modal.getByRole("option", { name: "Clear recent searches" }).click();
+
+	await expect(modal.getByText("Recent searches cleared")).toBeVisible();
+	await expect(modal.getByText("Recent", { exact: true })).not.toBeVisible();
+});

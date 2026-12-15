@@ -11,7 +11,7 @@ import type {
 } from "./search-commands";
 import { pagefindResultsToGroup } from "./search-content";
 import { matchCommandGroups, parseSearchQuery } from "./search-matcher";
-import { type RecentStorage, saveRecent } from "./search-recents";
+import { type RecentStorage, readRecents, saveRecent } from "./search-recents";
 import { SearchRenderer } from "./search-render";
 import {
 	actionCommandGroups,
@@ -198,8 +198,8 @@ export class SearchController {
 
 		const baseGroups =
 			parsed.mode === "actions"
-				? actionCommandGroups()
-				: staticCommandGroups(this.resources);
+				? actionCommandGroups(this.storage)
+				: staticCommandGroups(this.resources, this.storage);
 		this.filteredStaticGroups = parsed.needle
 			? matchCommandGroups(baseGroups, parsed.needle)
 			: baseGroups;
@@ -255,6 +255,8 @@ export class SearchController {
 	}
 
 	private async runAction(item: CommandItem): Promise<void> {
+		const recentsBefore = readRecents(this.storage).length;
+
 		try {
 			const message = await item.run?.();
 			if (typeof message === "string") {
@@ -263,6 +265,10 @@ export class SearchController {
 		} catch (error) {
 			console.error("Command failed", error);
 			this.renderer.showFeedback("Action failed");
+		}
+
+		if (readRecents(this.storage).length !== recentsBefore) {
+			this.handleSearch();
 		}
 	}
 }

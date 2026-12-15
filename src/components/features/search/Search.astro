@@ -37,13 +37,10 @@ const resourcesJson = serializeSearchResources(await buildSearchResources());
 	<DialogContent
 		showCloseButton={false}
 		aria-label="Search"
-		class="w-[calc(100%-2rem)] max-w-2xl gap-0 overflow-hidden p-0"
+		class="max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-2xl gap-0 overflow-hidden p-0"
 	>
 		<div class="border-border relative flex items-center border-b px-4">
-			<Icon
-				name="ph:magnifying-glass"
-				class="text-muted-foreground h-5 w-5 shrink-0"
-			/>
+			<span data-search-input-icon class="text-muted-foreground flex shrink-0"></span>
 			<input
 				data-search-input
 				type="text"
@@ -86,13 +83,13 @@ const resourcesJson = serializeSearchResources(await buildSearchResources());
 			<div
 				data-search-list
 				id="search-listbox"
-				class="hidden max-h-[60vh] space-y-1 overflow-y-auto p-2"
+				class="hidden max-h-[50vh] space-y-1 overflow-y-auto p-2 sm:max-h-[60vh]"
 				role="listbox"
 				aria-label="Search results"
 			></div>
 		</div>
 
-		<div class="border-border bg-muted/50 text-muted-foreground flex items-center justify-between border-t px-4 py-2 text-xs">
+		<div class="border-border bg-muted/50 text-muted-foreground flex flex-wrap items-center justify-between gap-2 border-t px-4 py-2 text-xs">
 			<div class="flex items-center gap-4">
 				<span
 					data-search-feedback
@@ -112,7 +109,7 @@ const resourcesJson = serializeSearchResources(await buildSearchResources());
 					navigate
 				</span>
 			</div>
-			<div class="flex items-center gap-1">
+			<div class="hidden items-center gap-1 sm:flex">
 				Search by <span class="text-primary font-semibold">Pagefind</span>
 			</div>
 		</div>

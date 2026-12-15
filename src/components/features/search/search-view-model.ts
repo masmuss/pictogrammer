@@ -25,13 +25,18 @@ export interface SearchView {
 	countLabel: string | null;
 	emptyMessage: string | null;
 	isSearching: boolean;
+	hasQuery: boolean;
 }
 
 export function optionId(index: number): string {
 	return `search-option-${index}`;
 }
 
-function emptyView(mode: SearchViewMode, isSearching: boolean): SearchView {
+function emptyView(
+	mode: SearchViewMode,
+	isSearching: boolean,
+	hasQuery: boolean,
+): SearchView {
 	return {
 		mode,
 		groups: [],
@@ -40,11 +45,13 @@ function emptyView(mode: SearchViewMode, isSearching: boolean): SearchView {
 		countLabel: null,
 		emptyMessage: null,
 		isSearching,
+		hasQuery,
 	};
 }
 
 export function buildSearchView(state: SearchState): SearchView {
 	const isSearch = state.query.trim().length >= MIN_QUERY_LENGTH;
+	const hasQuery = state.query.trim().length > 0;
 	const options: SearchOptionView[] = [];
 	const groups: SearchGroupView[] = state.groups
 		.filter((group) => group.items.length > 0)
@@ -73,19 +80,20 @@ export function buildSearchView(state: SearchState): SearchView {
 			countLabel: isSearch ? `${options.length} results found` : null,
 			emptyMessage: null,
 			isSearching: state.isSearching,
+			hasQuery,
 		};
 	}
 
 	if (state.isSearching) {
-		return emptyView("pending", true);
+		return emptyView("pending", true, hasQuery);
 	}
 
 	if (isSearch) {
 		return {
-			...emptyView("empty", false),
+			...emptyView("empty", false, hasQuery),
 			emptyMessage: `No results for "${state.query}"`,
 		};
 	}
 
-	return emptyView("hint", false);
+	return emptyView("hint", false, hasQuery);
 }

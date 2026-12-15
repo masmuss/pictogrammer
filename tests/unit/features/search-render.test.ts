@@ -26,6 +26,7 @@ function setupRenderer(): SearchRenderer {
 	document.body.innerHTML = `
 		<div id="search-dialog">
 			<div data-slot="dialog-content">
+				<span data-search-input-icon></span>
 				<input data-search-input />
 				<div data-search-spinner class="hidden"></div>
 				<div data-search-hint></div>
@@ -118,6 +119,22 @@ describe("SearchRenderer", () => {
 		);
 		expect(element("[data-search-list]").classList.contains("hidden")).toBe(
 			true,
+		);
+		expect(element("[data-search-input-icon]").getAttribute("data-icon")).toBe(
+			"command",
+		);
+	});
+
+	it("swaps the input icon when a query is present", () => {
+		const state = createInitialState();
+		state.query = "as";
+		state.isSearching = true;
+
+		const renderer = setupRenderer();
+		renderer.render(buildSearchView(state));
+
+		expect(element("[data-search-input-icon]").getAttribute("data-icon")).toBe(
+			"magnifying-glass",
 		);
 	});
 
