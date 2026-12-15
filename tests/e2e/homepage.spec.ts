@@ -206,6 +206,11 @@ test("search dialog keeps side gutters on mobile", async ({ page }) => {
 	expect(box).not.toBeNull();
 	expect(box?.x).toBeGreaterThanOrEqual(15);
 	expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(375 - 15);
+
+	const overflow = await modal
+		.locator("[data-search-list]")
+		.evaluate((el) => el.scrollWidth - el.clientWidth);
+	expect(overflow).toBeLessThanOrEqual(1);
 });
 
 test("search clears recent items from the action panel", async ({ page }) => {
