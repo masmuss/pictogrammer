@@ -152,7 +152,10 @@ const variantMap: Record<Variant, string> = {
 
 ## Testing
 
-### Unit Tests (Vitest)
+### Unit Tests (Bun test, Vitest-compatible)
+
+Unit tests run with `bun test`. Keep `vitest` imports; the test preload maps them
+to `bun:test`.
 
 ```ts
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
@@ -167,6 +170,18 @@ test("renders with default props", async () => {
 		},
 	});
 	expect(result).toContain("expected content");
+});
+```
+
+For DOM-level tests, set up `happy-dom` inside the test file:
+
+```ts
+import { Window } from "happy-dom";
+
+const happyWindow = new Window();
+Object.assign(globalThis, {
+	window: happyWindow,
+	document: happyWindow.document,
 });
 ```
 

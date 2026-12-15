@@ -3,6 +3,9 @@ import { Icon } from "astro-icon/components";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
+import { buildSearchResources, serializeSearchResources } from "./search-resources";
+
+const resourcesJson = serializeSearchResources(await buildSearchResources());
 ---
 
 <!-- Trigger Button -->
@@ -27,19 +30,24 @@ import { Kbd, KbdGroup } from "@/components/ui/kbd";
 
 <!-- Dialog -->
 <Dialog id="search-dialog" closeOnEscape lockScroll>
+	<script
+		type="application/json"
+		data-search-commands
+		set:html={resourcesJson}></script>
 	<DialogContent
 		showCloseButton={false}
 		aria-label="Search"
-		class="gap-0 overflow-hidden p-0 sm:max-w-2xl md:max-w-3xl lg:max-w-4xl"
+		class="max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-2xl grid-cols-1 gap-0 overflow-hidden p-0"
 	>
 		<div class="border-border relative flex items-center border-b px-4">
-			<Icon
-				name="ph:magnifying-glass"
-				class="text-muted-foreground h-5 w-5 shrink-0"
-			/>
+			<span data-search-input-icon class="text-muted-foreground flex shrink-0"></span>
 			<input
 				data-search-input
 				type="text"
+				role="combobox"
+				aria-expanded="false"
+				aria-controls="search-listbox"
+				aria-autocomplete="list"
 				placeholder="Search projects, articles..."
 				class="placeholder:text-muted-foreground h-12 w-full bg-transparent px-4 text-sm outline-none"
 			/>
@@ -58,14 +66,14 @@ import { Kbd, KbdGroup } from "@/components/ui/kbd";
 			</Button>
 		</div>
 
-		<div data-search-results>
+		<div data-search-results class="min-w-0">
 			<div data-search-hint class="text-muted-foreground py-12 text-center">
 				<p class="text-sm">Search articles, projects, and more...</p>
 			</div>
 
 			<div data-search-empty class="hidden py-12 text-center"></div>
 
-			<div data-search-status class="hidden px-3 pt-3">
+			<div data-search-status class="hidden px-5 pt-3 pb-2">
 				<span
 					data-search-count
 					class="text-muted-foreground text-xs font-medium tracking-wider uppercase"
@@ -74,14 +82,20 @@ import { Kbd, KbdGroup } from "@/components/ui/kbd";
 
 			<div
 				data-search-list
-				class="hidden max-h-[60vh] space-y-1 overflow-y-auto p-2"
+				id="search-listbox"
+				class="hidden max-h-[50vh] min-w-0 space-y-1 overflow-y-auto p-2 sm:max-h-[60vh]"
 				role="listbox"
 				aria-label="Search results"
 			></div>
 		</div>
 
-		<div class="border-border bg-muted/50 text-muted-foreground flex items-center justify-between border-t px-4 py-2 text-xs">
+		<div class="border-border bg-muted/50 text-muted-foreground flex flex-wrap items-center justify-between gap-2 border-t px-4 py-2 text-xs">
 			<div class="flex items-center gap-4">
+				<span
+					data-search-feedback
+					role="status"
+					aria-live="polite"
+					class="text-primary hidden font-medium"></span>
 				<span class="flex items-center gap-1">
 					<Kbd>
 						<Icon name="ph:key-return" />
@@ -95,7 +109,7 @@ import { Kbd, KbdGroup } from "@/components/ui/kbd";
 					navigate
 				</span>
 			</div>
-			<div class="flex items-center gap-1">
+			<div class="hidden items-center gap-1 sm:flex">
 				Search by <span class="text-primary font-semibold">Pagefind</span>
 			</div>
 		</div>

@@ -14,6 +14,10 @@
 
 - Test files keep their `vitest` imports. `tests/setup/astro-preload.ts` maps
   `vitest` to `bun:test` and compiles `.astro` files; do not rewrite imports.
+- DOM-level unit tests use `happy-dom`; set up `document`/`window` inside the
+  test file, not in the shared preload.
+- Use Bun for dependencies (`bun add`, `bun install`); do not use npm, pnpm or
+  yarn.
 - Never add retries, wider timeouts, or skipped tests to make CI pass. Fix the
   bug.
 - Every job has a budget in `.ci/budgets.json`; CI fails a job that exceeds it.

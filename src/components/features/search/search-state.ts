@@ -1,24 +1,41 @@
-import type { PagefindResultData } from "@/lib/search/pagefind";
+import {
+	type CommandGroup,
+	type CommandItem,
+	flattenGroups,
+} from "./search-commands";
 
 export interface SearchState {
 	query: string;
-	results: PagefindResultData[];
+	groups: CommandGroup[];
+	flatItems: CommandItem[];
 	isSearching: boolean;
-	selectedIndex: number;
+	activeIndex: number;
 }
 
 export function createInitialState(): SearchState {
 	return {
 		query: "",
-		results: [],
+		groups: [],
+		flatItems: [],
 		isSearching: false,
-		selectedIndex: -1,
+		activeIndex: -1,
 	};
+}
+
+export function setGroups(state: SearchState, groups: CommandGroup[]): void {
+	state.groups = groups;
+	state.flatItems = flattenGroups(groups);
+	state.activeIndex = state.flatItems.length > 0 ? 0 : -1;
+}
+
+export function getActiveItem(state: SearchState): CommandItem | null {
+	return state.flatItems[state.activeIndex] ?? null;
 }
 
 export function resetState(state: SearchState): void {
 	state.query = "";
-	state.results = [];
+	state.groups = [];
+	state.flatItems = [];
 	state.isSearching = false;
-	state.selectedIndex = -1;
+	state.activeIndex = -1;
 }
