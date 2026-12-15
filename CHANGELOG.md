@@ -1,3 +1,28 @@
+# [2.13.0](https://github.com/masmuss/pictogrammer/compare/v2.12.1...v2.13.0) (2026-12-15)
+
+### Bug Fixes
+
+* **dialog:** init dialogs on astro page load ([d4e33b9](https://github.com/masmuss/pictogrammer/commit/d4e33b9c23236147c397c53e85fe97c618e1827a))
+* **search:** constrain the result list to the dialog width ([7b42a5c](https://github.com/masmuss/pictogrammer/commit/7b42a5c9d376b33f7c6b9b44ad6eb3a267369920))
+* **search:** keep long excerpts inside result items ([501a373](https://github.com/masmuss/pictogrammer/commit/501a3734880978e75e632b4cd037cd47cd38e1d9))
+* **search:** space the result count from the list ([f060295](https://github.com/masmuss/pictogrammer/commit/f0602955092131a44b58d2a7b216a179d820b11a))
+* **search:** track active result by index ([525d104](https://github.com/masmuss/pictogrammer/commit/525d104c2c880014bda9d77093e52fa3cd734ba3))
+* **search:** void floating promises ([774b920](https://github.com/masmuss/pictogrammer/commit/774b920661850446493ca6f519c2ac3806069078))
+
+### Features
+
+* **search:** add action commands with feedback ([fc741f9](https://github.com/masmuss/pictogrammer/commit/fc741f93aea739c7df5ea812187e2416b16d0ee2))
+* **search:** add default command groups and icons ([09c444a](https://github.com/masmuss/pictogrammer/commit/09c444a16c154db4a0bf2f459f4d95c862e120b6))
+* **search:** add recent searches and action mode ([9e8449a](https://github.com/masmuss/pictogrammer/commit/9e8449aee240bdf6c9b89fe9a1bb8ad8ea055a0a))
+* **search:** add return key hint to result items ([00cd97a](https://github.com/masmuss/pictogrammer/commit/00cd97aba3a1a75218e97257ae4554294535b8bc))
+* **search:** boost recent matches and adapt group limits ([3775581](https://github.com/masmuss/pictogrammer/commit/3775581c7a36c31d7599886fc481dec1625f91a2))
+* **search:** polish input icon, mobile layout, and recent actions ([02d1844](https://github.com/masmuss/pictogrammer/commit/02d184481e1532f1f350f6e50676208b07813f2c))
+* **search:** rank commands with fuzzy matching ([5bf6a93](https://github.com/masmuss/pictogrammer/commit/5bf6a93c99498e08f5dcfff2ec694371b8056581))
+
+### Performance Improvements
+
+* **search:** update selection without re-render ([aa4d3b9](https://github.com/masmuss/pictogrammer/commit/aa4d3b93a60ff236c8bcd1835de6395e78216767))
+
 ## [2.12.1](https://github.com/masmuss/pictogrammer/compare/v2.12.0...v2.12.1) (2026-12-09)
 
 ### Bug Fixes
