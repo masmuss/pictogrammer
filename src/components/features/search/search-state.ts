@@ -9,7 +9,7 @@ export interface SearchState {
 	groups: CommandGroup[];
 	flatItems: CommandItem[];
 	isSearching: boolean;
-	activeId: string | null;
+	activeIndex: number;
 }
 
 export function createInitialState(): SearchState {
@@ -18,18 +18,18 @@ export function createInitialState(): SearchState {
 		groups: [],
 		flatItems: [],
 		isSearching: false,
-		activeId: null,
+		activeIndex: -1,
 	};
 }
 
 export function setGroups(state: SearchState, groups: CommandGroup[]): void {
 	state.groups = groups;
 	state.flatItems = flattenGroups(groups);
-	state.activeId = state.flatItems[0]?.id ?? null;
+	state.activeIndex = state.flatItems.length > 0 ? 0 : -1;
 }
 
 export function getActiveItem(state: SearchState): CommandItem | null {
-	return state.flatItems.find((item) => item.id === state.activeId) ?? null;
+	return state.flatItems[state.activeIndex] ?? null;
 }
 
 export function resetState(state: SearchState): void {
@@ -37,5 +37,5 @@ export function resetState(state: SearchState): void {
 	state.groups = [];
 	state.flatItems = [];
 	state.isSearching = false;
-	state.activeId = null;
+	state.activeIndex = -1;
 }

@@ -2,7 +2,7 @@ import { escapeHtml, sanitizeExcerpt } from "./html";
 import type { CommandItem } from "./search-commands";
 import { renderCommandIcon } from "./search-icons";
 
-export function renderResultItem(item: CommandItem, selected: boolean): string {
+export function renderResultItem(item: CommandItem): string {
 	const tag = item.href ? "a" : "button";
 	const target = item.href
 		? `href="${escapeHtml(item.href)}"`
@@ -21,7 +21,7 @@ export function renderResultItem(item: CommandItem, selected: boolean): string {
          data-command-id="${escapeHtml(item.id)}"
          class="group aria-selected:bg-muted aria-selected:ring-border block w-full rounded-lg p-3 text-left transition-[background-color,box-shadow] duration-150 ease-out hover:bg-muted aria-selected:ring-1 motion-reduce:transition-none"
          role="option"
-         aria-selected="${selected}"
+         aria-selected="false"
       >
         <div class="flex items-center justify-between gap-2">
           <div class="flex min-w-0 items-center gap-2">
