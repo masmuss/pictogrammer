@@ -20,7 +20,7 @@ src/components/
 │   ├── Paginator.astro
 │   ├── Section.astro           # With scroll animation
 │   ├── ThemeProvider.astro
-│   ├── ThemeToggle.astro       # Svelte
+│   ├── ThemeToggle.astro      # Astro custom element
 │   ├── card/                   # Subcomponent pattern
 │   │   ├── Card.astro
 │   │   ├── CardHeader.astro
@@ -28,14 +28,7 @@ src/components/
 │   │   ├── CardDescription.astro
 │   │   ├── CardContent.astro
 │   │   └── CardFooter.astro
-│   └── search/                 # Svelte interactive
-│       ├── Search.svelte
-│       ├── SearchBar.svelte
-│       ├── SearchModal.svelte
-│       ├── SearchResultItem.svelte
-│       ├── SearchTrigger.svelte
-│       ├── Kbd.svelte
-│       └── search-state.svelte.ts
+│   └── dialog/                 # Dialog, DialogContent, overlay, close
 │
 ├── shell/                      # Structural page components
 │   ├── BaseHead.astro          # HTML head content
@@ -54,6 +47,7 @@ src/components/
     ├── about/                  # Experiences, Educations, Certifications, SkillsTabs
     ├── blog/                   # Hero, PostPreview, TOC, RelatedPost
     ├── projects/               # ProjectCard
+    ├── search/                 # Command palette: controller, session, view model, renderer
     └── tools/                  # ToolItem, ToolSection
 ```
 
@@ -82,7 +76,6 @@ src/components/
 - Shadow system
 - Line height and letter spacing tokens
 - Form components (Input, Select, Checkbox, Textarea)
-- Dialog/Modal
 
 ## Accessibility Status
 
@@ -93,4 +86,4 @@ src/components/
 | Heading   | Pass         | N/A        | Pass           |
 | Section   | Partial      | N/A        | N/A            |
 | Card      | Pass         | N/A        | Pass           |
-| Search    | Pass         | Partial    | Pass           |
+| Search    | Pass         | Pass       | Pass           |
