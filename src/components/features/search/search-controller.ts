@@ -10,7 +10,11 @@ import type {
 	SearchResources,
 } from "./search-commands";
 import { pagefindResultsToGroup } from "./search-content";
-import { matchCommandGroups, parseSearchQuery } from "./search-matcher";
+import {
+	matchCommandGroups,
+	parseSearchQuery,
+	prioritizeRecent,
+} from "./search-matcher";
 import { type RecentStorage, readRecents, saveRecent } from "./search-recents";
 import { SearchRenderer } from "./search-render";
 import {
@@ -200,8 +204,13 @@ export class SearchController {
 			parsed.mode === "actions"
 				? actionCommandGroups(this.storage)
 				: staticCommandGroups(this.resources, this.storage);
+		const recentIds = new Set(
+			readRecents(this.storage).map((entry) => entry.id),
+		);
 		this.filteredStaticGroups = parsed.needle
-			? matchCommandGroups(baseGroups, parsed.needle)
+			? matchCommandGroups(baseGroups, parsed.needle, {
+					boostIds: recentIds,
+				})
 			: baseGroups;
 
 		const shouldSearchContent =
@@ -237,7 +246,14 @@ export class SearchController {
 			const raw = await searchPagefind(pagefind, needle);
 			if (!this.isCurrentRequest(requestId)) return;
 
-			this.contentGroup = pagefindResultsToGroup(raw);
+			const recentHrefs = new Set(
+				readRecents(this.storage).map((entry) => entry.href),
+			);
+			const group = pagefindResultsToGroup(raw);
+			this.contentGroup = {
+				...group,
+				items: prioritizeRecent(group.items, recentHrefs),
+			};
 		} catch (error) {
 			if (this.isCurrentRequest(requestId)) {
 				console.error("Search failed", error);

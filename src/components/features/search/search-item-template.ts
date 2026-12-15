@@ -9,7 +9,7 @@ export function renderOptionItem(option: SearchOptionView): string {
 		? `href="${escapeHtml(item.href)}"`
 		: 'type="button"';
 	const subtitle = item.subtitle
-		? `<p class="text-muted-foreground mt-1 line-clamp-1 text-xs leading-snug break-words">${
+		? `<p class="text-muted-foreground mt-1 line-clamp-1 text-xs leading-snug wrap-break-word">${
 				item.kind === "content"
 					? sanitizeExcerpt(item.subtitle)
 					: escapeHtml(item.subtitle)
