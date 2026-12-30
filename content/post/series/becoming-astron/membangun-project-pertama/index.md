@@ -1,5 +1,5 @@
 ---
-title: "Becoming Astron #10 — Membangun Project Pertama: Dari Nol ke Hello World"
+title: "Becoming Astron #10: Membangun Project Pertama: Dari Nol ke Hello World"
 description: "Selamat datang di Bagian 2! Saatnya mengotori tangan. Di tulisan ini, kita akan membangun project Astro pertama kita langkah demi langkah."
 date: 12 January 2026
 tags: ["astro", "tech"]

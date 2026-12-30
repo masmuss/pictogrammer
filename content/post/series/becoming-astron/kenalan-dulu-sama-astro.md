@@ -1,5 +1,5 @@
 ---
-title: "Becoming Astron #1 — Kenalan Dulu Sama Astro"
+title: "Becoming Astron #1: Kenalan Dulu Sama Astro"
 description: "Astro bukan sekadar framework baru. Ia lahir dari kegelisahan lama tentang JavaScript yang berlebihan. Di tulisan ini, kita berkenalan dengan Astro dan alasan kenapa ia ada."
 date: 3 January 2026
 tags: ["astro", "tech"]
@@ -9,13 +9,13 @@ Kalau kamu sudah lama berkutat dengan web modern, mungkin kamu familiar dengan s
 
 Di titik inilah Astro muncul. Bukan sebagai "framework terbaru yang wajib dipelajari", tapi sebagai jawaban atas pertanyaan: "Apakah semua website benar-benar butuh JavaScript sebanyak ini?"
 
-Astro adalah web framework yang dirancang untuk membangun website yang cepat, ringan, dan fokus pada konten. Ia sangat cocok untuk blog, dokumentasi, landing page, hingga company profile—jenis website yang mayoritas isinya dibaca, bukan dioperasikan seperti aplikasi kompleks.
+Astro adalah web framework yang dirancang untuk membangun website yang cepat, ringan, dan fokus pada konten. Ia sangat cocok untuk blog, dokumentasi, landing page, hingga company profile, jenis website yang mayoritas isinya dibaca, bukan dioperasikan seperti aplikasi kompleks.
 
 Astro tidak menolak JavaScript. Ia hanya meminta kita lebih bijak menggunakannya.
 
 ## Jadi, Apa Itu Astro Sebenarnya?
 
-Astro adalah web framework yang fokus pada **website berbasis konten**. Blog, dokumentasi, landing page, company profile—jenis website yang tujuan utamanya **dibaca**, bukan dioperasikan terus-menerus.
+Astro adalah web framework yang fokus pada **website berbasis konten**. Blog, dokumentasi, landing page, company profile, jenis website yang tujuan utamanya **dibaca**, bukan dioperasikan terus-menerus.
 
 Beberapa hal penting tentang Astro:
 
@@ -99,6 +99,6 @@ Ini tentang:
 - tahu kapan Astro masuk akal
 - dan bagaimana memakainya tanpa berlebihan
 
-Di bagian selanjutnya, kita akan masuk ke **filosofi Astro**—bagaimana cara berpikir Astro berbeda dari framework JS kebanyakan, dan kenapa itu penting untuk developer modern.
+Di bagian selanjutnya, kita akan masuk ke **filosofi Astro**: bagaimana cara berpikir Astro berbeda dari framework JS kebanyakan, dan kenapa itu penting untuk developer modern.
 
 > Kita tidak sedang belajar framework baru.<br>Kita sedang belajar cara berpikir yang lebih sederhana.

@@ -15,7 +15,7 @@ tags: ["tech", "svelte", "devlog", "telegram-bot", "postgres"]
 
 ---
 
-Di [postingan sebelumnya](/blog/notes/weekend-projects/trak), aku sempat cerita tentang pembuatan **Trak**—platform ticketing dan reporting sederhana berbasis monorepo untuk ngatasin bug verbal di kantor yang sering kelupaan. Di bagian akhir tulisan itu, aku berencana buat ganti sistem polling Telegram bot biar ga boros query ke database.
+Di [postingan sebelumnya](/blog/notes/weekend-projects/trak), aku sempat cerita tentang pembuatan **Trak**, platform ticketing dan reporting sederhana berbasis monorepo untuk ngatasin bug verbal di kantor yang sering kelupaan. Di bagian akhir tulisan itu, aku berencana buat ganti sistem polling Telegram bot biar ga boros query ke database.
 
 Nah, di akhir pekan kali ini, aku ga cuma berhasil beresin masalah polling itu, tapi juga nambahin banyak peningkatan arsitektur database, sistem prioritas tiket, kalkulasi SLA (_Service Level Agreement_), hingga identitas visual baru.
 

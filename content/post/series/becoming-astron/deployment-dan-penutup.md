@@ -1,5 +1,5 @@
 ---
-title: "Becoming Astron #16 — Deployment: Meluncurkan Pesawat ke internet"
+title: "Becoming Astron #16: Deployment: Meluncurkan Pesawat ke internet"
 description: "Setelah perjalanan panjang dari nol, saatnya kita menunjukkan karya kita kepada dunia. Mari belajar berbagai cara meluncurkan project Astro ke internet secara rinci."
 date: 14 May 2026
 tags: ["astro", "tech"]
@@ -72,6 +72,6 @@ Menjadi Astron bukan tentang meninggalkan semua framework lain. Ini tentang puny
 
 Sekarang, setiap kali kamu ingin membangun website, ada pertanyaan yang bisa kamu tanyakan dulu: apakah ini benar-benar butuh JavaScript di semua bagian? Bisakah konten jadi prioritas utama?
 
-Astro tidak membuat segalanya lebih canggih. Ia hanya membuat segalanya lebih ringan — dan kadang, itu yang kita butuhkan.
+Astro tidak membuat segalanya lebih canggih. Ia hanya membuat segalanya lebih ringan, dan kadang itu yang kita butuhkan.
 
 Terima kasih sudah mengikuti seri Becoming Astron dari #1 sampai #16. Sampai jumpa di project-project berikutnya.

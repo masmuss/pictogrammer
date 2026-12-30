@@ -1,5 +1,5 @@
 ---
-title: "Becoming Astron #4 — Fitur Utama Astro"
+title: "Becoming Astron #4: Fitur Utama Astro"
 description: "Fitur Astro terdengar teknis, tapi idenya sangat sederhana: kirim yang perlu saja. Di tulisan ini, fitur utama Astro dijelaskan dengan analogi sehari-hari agar mudah dipahami."
 date: 6 January 2026
 tags: ["astro", "tech"]

@@ -18,13 +18,13 @@ tags: ["tech", "svelte", "devlog", "telegram-bot", "monorepo"]
 
 ---
 
-Sebagai developer yang megang pengembangan dan maintenance produk digital—baik internal maupun eksternal—di konsultan pendidikan tempatku kerja, tantangan terbesarnya kadang bukan pas nulis baris kodenya. Tapi pas ngelola keluhan atau _complaint_ dari tim internal maupun user.
+Sebagai developer yang megang pengembangan dan maintenance produk digital, baik internal maupun eksternal, di konsultan pendidikan tempatku kerja, tantangan terbesarnya kadang bukan pas nulis baris kodenya. Tapi pas ngelola keluhan atau _complaint_ dari tim internal maupun user.
 
 Selama ini, kalau ada isu atau bug dari tim produk, operasional, atau klien, jalurnya kasual banget: dikirim lewat chat personal, grup WhatsApp/Telegram, obrolan santai pas ketemu langsung di kantor, atau bahkan pas lagi _online meeting_.
 
 Masalah klasiknya muncul: **Aku sering lupa nyatet.**
 
-Selang beberapa hari, bug yang sama ditanyain lagi, disampaikan berulang-ulang, dan aku cuma bisa mikir, _"Aduh, kemarin kelupaan ditaruh di mana ya catatannya?"_ Gara-gara keresahan pribadi inilah aku mutusin buat ngisi waktu akhir pekan kemarin dengan bikin **Trak**—sebuah platform ticketing & reporting terpusat.
+Selang beberapa hari, bug yang sama ditanyain lagi, disampaikan berulang-ulang, dan aku cuma bisa mikir, _"Aduh, kemarin kelupaan ditaruh di mana ya catatannya?"_ Gara-gara keresahan pribadi inilah aku mutusin buat ngisi waktu akhir pekan kemarin dengan bikin **Trak**, sebuah platform ticketing & reporting terpusat.
 
 ![Trak Web Dashboard](./images/dashboard.png)
 
@@ -36,7 +36,7 @@ Kalau kamu kepo sama struktur kodenya, silakan langsung intip repositorinya di s
 
 ## Keluar dari "Tutorial Hell" & Kenapa Nyoba Svelte?
 
-Jujur aja, ini pertama kalinya aku nyentuh **Svelte**. Sebelumnya aku terbiasa pake React, Vue, dan terakhir nyobain Astro. Svelte sebenernya udah lama bikin aku penasaran, tapi kemarin-kemarin cuma mentok di baca dokumentasi atau nonton video tutorial tanpa bikin apa-apa—alias kejebak di _tutorial hell_ wkwkwkwk.
+Jujur aja, ini pertama kalinya aku nyentuh **Svelte**. Sebelumnya aku terbiasa pake React, Vue, dan terakhir nyobain Astro. Svelte sebenernya udah lama bikin aku penasaran, tapi kemarin-kemarin cuma mentok di baca dokumentasi atau nonton video tutorial tanpa bikin apa-apa, alias kejebak di _tutorial hell_ wkwkwkwk.
 
 Lewat Trak, aku maksa diriku buat langsung _hands-on_. Dan setelah nyobain sendiri, ternyata emang seseru itu! Ini beberapa poin yang bikin aku suka:
 

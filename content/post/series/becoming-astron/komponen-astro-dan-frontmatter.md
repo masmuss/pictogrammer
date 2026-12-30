@@ -1,5 +1,5 @@
 ---
-title: "Becoming Astron #7 — Komponen Astro dan Keajaiban Frontmatter"
+title: "Becoming Astron #7: Komponen Astro dan Keajaiban Frontmatter"
 description: "Di Astro, komponen bukan cuma soal UI, tapi soal bagaimana kita mengelola data dengan tenang. Mari mengenal blok pagar (frontmatter) dan siklus hidup komponen Astro."
 date: 9 January 2026
 tags: ["astro", "tech"]

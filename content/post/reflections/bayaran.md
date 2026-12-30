@@ -7,11 +7,11 @@ tags: ["reflection", "story"]
 
 Ada yang bilang hidup itu adil.
 
-Tapi buat sebagian dari kita, hidup terasa seperti perjanjian diam-diam yang tak pernah kita tanda tangani—tapi kita bayar. Selalu.
+Tapi buat sebagian dari kita, hidup terasa seperti perjanjian diam-diam yang tak pernah kita tanda tangani, tapi kita bayar. Selalu.
 
 Kamu tahu rasanya.
 
-Saat semua terasa lancar—tanpa hambatan, tanpa luka di permukaan—tapi justru di situlah ketakutan mulai tumbuh.
+Saat semua terasa lancar (tanpa hambatan, tanpa luka di permukaan), tapi justru di situlah ketakutan mulai tumbuh.
 
 Bukan takut gagal.
 
@@ -27,7 +27,7 @@ Lalu saat fisikmu sembuh, ternyata gantinya bukan kedamaian. Tapi seseorang.
 
 Dia.
 
-Yang pergi bukan karena salahmu—tapi karena semesta menagih harga atas semua hal yang “terlalu mudah kau dapat.”
+Yang pergi bukan karena salahmu, tapi karena semesta menagih harga atas semua hal yang “terlalu mudah kau dapat.”
 
 Kamu tidak pernah memanggil iblis. Tapi rasanya seolah kamu sedang ditumbalkan oleh dirimu sendiri.
 
@@ -53,4 +53,4 @@ Tapi kamu tetap bangun esok hari. Tetap kerja. Tetap hidup.
 Karena di ujung segalanya, kamu tahu:
 
 > Kamu bukan sedang merayakan kemenangan.
-> Kamu hanya sedang menunggu—giliran kehilangan yang berikutnya.
+> Kamu hanya sedang menunggu: giliran kehilangan yang berikutnya.

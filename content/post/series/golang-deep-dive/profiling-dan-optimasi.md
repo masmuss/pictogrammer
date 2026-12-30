@@ -1,5 +1,5 @@
 ---
-title: "Becoming Gopher: Deep Dive #5 — Profiling & Optimasi: Mencari Pencuri Performa"
+title: "Becoming Gopher: Deep Dive #5: Profiling & Optimasi: Mencari Pencuri Performa"
 description: "Go terkenal cepat, tapi bukan berarti kodemu otomatis optimal. Mari belajar cara menggunakan tool pprof untuk membedah bottleneck aplikasi dan membuatnya melesat lebih kencang."
 date: 23 January 2026
 tags: ["tech", "golang", "performance"]

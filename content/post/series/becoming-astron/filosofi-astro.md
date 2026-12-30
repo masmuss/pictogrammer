@@ -1,5 +1,5 @@
 ---
-title: "Becoming Astron #2 — Filosofi Astro: Mengirim Lebih Sedikit"
+title: "Becoming Astron #2: Filosofi Astro: Mengirim Lebih Sedikit"
 description: "Astro mengajarkan satu hal sederhana: kirimkan hanya yang dibutuhkan. Di tulisan ini, kita membahas filosofi di balik Astro dan bagaimana ia mengubah cara kita memandang web modern."
 date: 4 January 2026
 tags: ["astro", "tech"]
@@ -116,4 +116,4 @@ Filosofi Astro bukan tentang menolak modern web. Ia tentang menggunakannya denga
 
 Kita tidak sedang kembali ke masa lalu. Kita sedang memilih jalan yang lebih ringan.
 
-Di bagian selanjutnya, kita akan mulai membandingkan Astro dengan framework JavaScript lain—bukan untuk mencari mana yang paling hebat, tapi **kapan Astro masuk akal, dan kapan tidak**.
+Di bagian selanjutnya, kita akan mulai membandingkan Astro dengan framework JavaScript lain, bukan untuk mencari mana yang paling hebat, tapi **kapan Astro masuk akal, dan kapan tidak**.

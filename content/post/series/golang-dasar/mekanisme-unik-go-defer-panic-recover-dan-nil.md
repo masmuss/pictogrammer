@@ -1,5 +1,5 @@
 ---
-title: "Becoming Gopher #9 — Mekanisme Unik Go: Defer, Panic, Recover, dan Nil"
+title: "Becoming Gopher #9: Mekanisme Unik Go: Defer, Panic, Recover, dan Nil"
 description: "Selami lebih dalam filosofi Go dengan mempelajari empat konsep uniknya: defer untuk menunda eksekusi, panic dan recover untuk menangani kesalahan fatal, serta perilaku nil."
 date: 9 August 2025
 tags: ["tech", "golang"]
@@ -16,7 +16,7 @@ Hari ini, kita akan menjelajahi empat mekanisme unik yang menjadi bagian dari fi
 3.  **`nil`**: Kita akan memahami apa sebenarnya `nil` di Go, mengapa ia berbeda dari `null`, dan tipe data apa saja yang bisa 'kosong'.
 4.  **`Type Assertion`**: Jurus untuk 'membuka bungkus' data dari tipe `interface{}` yang super fleksibel.
 
-Memahami konsep-konsep ini akan membuatmu tidak hanya bisa menulis kode Go, tapi juga berpikir seperti seorang Gopher. Mari kita mulai!
+Memahami konsep-konsep ini akan membuatmu bisa menulis kode Go sekaligus berpikir seperti seorang Gopher. Mari kita mulai!
 
 ## `defer`: Menunda Eksekusi dengan Elegan
 

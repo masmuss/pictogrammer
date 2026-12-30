@@ -6,7 +6,7 @@ tags: [reflection]
 ---
 
 Bayangkan seseorang masuk ke sebuah kafe.<br>
-Ia berdiri di depan meja bar, menatap daftar menu yang terpajang rapi. Barista menunggu dengan senyum yang sudah terlatih—siap mencatat pesanan.
+Ia berdiri di depan meja bar, menatap daftar menu yang terpajang rapi. Barista menunggu dengan senyum yang sudah terlatih, siap mencatat pesanan.
 
 “Ada yang bisa dibantu?”<br>
 Orang itu mengangguk pelan, lalu berkata,<br>
@@ -22,7 +22,7 @@ Dan jawabannya tetap sama.<br>
 Tak ada nada marah. Tak ada penjelasan tambahan.<br>
 Hanya penolakan yang diulang-ulang.
 
-Barista itu bingung. Bukan karena menunya kurang lengkap, tapi karena tidak pernah ada pesanan yang benar-benar disebutkan. Yang ada hanya daftar hal yang ingin dihindari. Padahal di kafe itu ada latte, cappuccino, flat white—semuanya tersedia. Tapi tak satu pun diminta.
+Barista itu bingung. Bukan karena menunya kurang lengkap, tapi karena tidak pernah ada pesanan yang benar-benar disebutkan. Yang ada hanya daftar hal yang ingin dihindari. Padahal di kafe itu ada latte, cappuccino, flat white: semuanya tersedia. Tapi tak satu pun diminta.
 
 Begitulah cara banyak orang berbicara dengan hidup.
 
@@ -47,7 +47,7 @@ Ia merespons apa yang terus diulang,<br>
 apa yang paling sering disebut,<br>
 apa yang diberi ruang paling besar dalam perhatian.
 
-Ketika fokus hanya tertuju pada stres, kekurangan, dan kebuntuan, hidup mendengarnya sebagai pusat cerita. Bukan sebagai masalah yang ingin dihindari, tapi sebagai tema yang terus diputar. Seperti berjalan ke depan sambil menatap dinding di belakang—langkah tetap diambil, tapi arah tak pernah benar-benar terlihat.
+Ketika fokus hanya tertuju pada stres, kekurangan, dan kebuntuan, hidup mendengarnya sebagai pusat cerita. Bukan sebagai masalah yang ingin dihindari, tapi sebagai tema yang terus diputar. Seperti berjalan ke depan sambil menatap dinding di belakang: langkah tetap diambil, tapi arah tak pernah benar-benar terlihat.
 
 Maka mungkin yang perlu diubah bukan situasinya,<br>
 melainkan cara menyebutkannya.
@@ -72,7 +72,7 @@ Karena yang pertama selalu berangkat dari ketakutan,<br>
 sementara yang kedua berangkat dari kejujuran.
 
 Hidup mungkin tidak pernah benar-benar mengerti keluhan.<br>
-Tapi ia selalu mendengar apa yang disebut dengan jelas—<br>
+Tapi ia selalu mendengar apa yang disebut dengan jelas:<br>
 apa yang diulang, apa yang diimani, apa yang akhirnya diyakini pantas untuk datang.
 
 Dan sering kali, bukan karena hidup tidak memberi,<br>

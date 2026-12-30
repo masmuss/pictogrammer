@@ -18,7 +18,7 @@ tags: ["tech", "laravel", "devlog", "performance"]
 
 ---
 
-Semua berawal dari grup chat. Aku sering banget nge-share info lowongan kerja ke teman-teman—bisa sampai puluhan link dalam seminggu. Masalahnya, setelah mereka _apply_, seringkali mereka kehilangan jejak.
+Semua berawal dari grup chat. Aku sering banget nge-share info lowongan kerja ke teman-teman, bisa sampai puluhan link dalam seminggu. Masalahnya, setelah mereka _apply_, seringkali mereka kehilangan jejak.
 
 _"Eh, kemarin aku sudah interview di PT X belum ya?"_ atau _"Ini sudah seminggu nggak ada kabar, harusnya follow-up kapan ya?"_
 

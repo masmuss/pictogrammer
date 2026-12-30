@@ -10,7 +10,7 @@ tags: ["reflection", "story"]
 
 Di depan pintu lift yang tertutup rapat, seorang lelaki berdiri membisu. Lorong itu sepi, hanya ditemani lampu redup dan bayang-bayang panjang yang menari di dinding. Waktu terasa berhenti, seperti lift yang tak kunjung datang, dan di dalam dirinya, kekosongan mulai tumbuh.
 
-Ia menatap angka di atas pintu—tak berubah, tak bergerak—seperti hidupnya yang mandek di satu titik. Tak ada tujuan pasti, hanya rasa lelah yang menggantung di dada. Entah ia ingin naik atau turun, ia pun tak yakin. Yang ia tahu, ia tersesat, bukan di tempat, tapi dalam pikirannya sendiri.
+Ia menatap angka di atas pintu (tak berubah, tak bergerak), seperti hidupnya yang mandek di satu titik. Tak ada tujuan pasti, hanya rasa lelah yang menggantung di dada. Entah ia ingin naik atau turun, ia pun tak yakin. Yang ia tahu, ia tersesat, bukan di tempat, tapi dalam pikirannya sendiri.
 
 Kegelapan tak hanya menyelimuti lorong itu, tapi juga menelannya dari dalam. Ia mencoba mengingat mengapa ia di sana, apa yang sedang ditunggu, dan ke mana ia hendak pergi setelah pintu itu terbuka. Tapi seperti tombol yang tak berfungsi, pikirannya pun diam tak memberi jawaban.
 

@@ -1,5 +1,5 @@
 ---
-title: "Becoming Gopher: Deep Dive #1 — Jurus Pamungkas: Mengenal Generics di Go"
+title: "Becoming Gopher: Deep Dive #1: Jurus Pamungkas: Mengenal Generics di Go"
 description: "Pernah merasa menulis fungsi yang sama berulang kali untuk tipe data berbeda? Pelajari Generics, fitur modern Go untuk menulis kode yang fleksibel dan aman."
 date: 12 August 2025
 tags: ["tech", "golang"]
@@ -105,7 +105,7 @@ Dengan _constraint_, kita mendapatkan yang terbaik dari dua dunia: kode yang fle
 
 ## Tipe dan Interface Generik (Generic Types / Interfaces)
 
-Generics tidak hanya untuk fungsi. Kita juga bisa membuat `struct`, `interface`, atau tipe data lain yang generik. Ini sangat berguna untuk membuat struktur data seperti _stack_, _queue_, atau _linked list_.
+Generics juga bisa dipakai untuk `struct`, `interface`, atau tipe data lain yang generik. Ini sangat berguna untuk membuat struktur data seperti _stack_, _queue_, atau _linked list_.
 
 Mari kita buat `struct` untuk _Stack_ (tumpukan) yang bisa menampung tipe data apa pun.
 
