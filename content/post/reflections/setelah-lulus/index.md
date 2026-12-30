@@ -1,6 +1,6 @@
 ---
 title: Setelah Lulus
-description: Surat dari Oktober 2026 untuk diriku yang baru wisuda. Tentang apa yang akan terjadi — dan apa yang tidak perlu dikhawatirkan.
+description: Surat dari Oktober 2026 untuk diriku yang baru wisuda. Tentang apa yang akan terjadi, dan apa yang tidak perlu dikhawatirkan.
 date: 04 October 2026
 coverImage:
   src: ./cover.webp
@@ -18,7 +18,7 @@ Selamat, ya. Kamu berhasil. Tapi aku di sini bukan untuk merayakan. Aku cuma ing
 
 Setelah wisuda, kamu akan pulang seperti biasa. Rumah masih sama, kamar masih sama, dan tidak ada yang kelihatan berubah. Tapi kali ini rasanya sedikit berbeda. Kamu pulang bukan untuk libur semester, bukan karena ada jeda sebelum masuk kuliah lagi. Tidak ada jadwal kuliah minggu depan, tidak ada tugas yang harus dikumpulkan, dan tidak ada alasan yang jelas untuk kembali ke kampus.
 
-Mungkin saat itu kamu belum sadar, tapi itu salah satu tanda bahwa satu bagian dari hidupmu benar-benar sudah selesai. Setelah bertahun-tahun punya tujuan yang cukup jelas—lulus—sekarang kamu akhirnya sampai di sana, dan justru mulai bertanya, _terus sekarang apa?_
+Mungkin saat itu kamu belum sadar, tapi itu salah satu tanda bahwa satu bagian dari hidupmu benar-benar sudah selesai. Setelah bertahun-tahun punya tujuan yang cukup jelas (lulus), sekarang kamu akhirnya sampai di sana, dan justru mulai bertanya, _terus sekarang apa?_
 
 ## Tentang kerja
 

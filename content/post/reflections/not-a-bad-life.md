@@ -22,6 +22,6 @@ Aku belajar ini dengan susah payah. Karena aku tipe orang yang gampang tenggelam
 
 Tapi itu tidak benar. Itu cuma lelah yang sedang berbicara.
 
-Besok pagi, matahari tetap terbit. Laptop tetap menyala. Kode yang error kemarin akan ketemu solusinya — atau tidak, dan kita pakai cara lain. Hujan mungkin turun lagi, tapi kali ini kamu bawa payung.
+Besok pagi, matahari tetap terbit. Laptop tetap menyala. Kode yang error kemarin akan ketemu solusinya, atau tidak, dan kita pakai cara lain. Hujan mungkin turun lagi, tapi kali ini kamu bawa payung.
 
-Satu hari buruk tidak mendefinisikan apa pun. Ia hanya mengingatkan bahwa kamu manusia — dan manusia kadang punya hari yang buruk.
+Satu hari buruk tidak mendefinisikan apa pun. Ia hanya mengingatkan bahwa kamu manusia, dan manusia kadang punya hari yang buruk.

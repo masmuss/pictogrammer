@@ -1,5 +1,5 @@
 ---
-title: "Becoming Astron #12 — Styling di Astro: Cantik Tanpa Konflik"
+title: "Becoming Astron #12: Styling di Astro: Cantik Tanpa Konflik"
 description: "Web tanpa gaya itu seperti rumah tanpa cat. Mari belajar bagaimana Astro mengelola CSS agar tetap rapi, ringan, dan bebas dari konflik antar komponen."
 date: 10 May 2026
 tags: ["astro", "tech"]

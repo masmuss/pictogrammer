@@ -1,17 +1,17 @@
 ---
-title: "Becoming Gopher #3 — Otak Program: Logika Percabangan dengan If & Switch"
+title: "Becoming Gopher #3: Otak Program: Logika Percabangan dengan If & Switch"
 description: Kita akan belajar cara menggunakan operator dan mengontrol alur program dengan if-else dan switch untuk membuat keputusan.
 date: 3 August 2025
 tags: ["tech", "golang"]
 ---
 
-Selamat datang kembali di petualangan **Becoming Gophe**r! [Di bagian sebelumnya](./hello-gopher-kode-pertamamu-dan-tipe-data-dasar), kita sudah berhasil mengumpulkan 'bahan baku' kita: kita sudah tahu cara menyimpan angka, teks, dan logika benar/salah menggunakan variabel dan konstanta. Ransel kita sudah terisi!
+Selamat datang kembali di petualangan **Becoming Gopher**! [Di bagian sebelumnya](./hello-gopher-kode-pertamamu-dan-tipe-data-dasar), kita sudah berhasil mengumpulkan 'bahan baku' kita: kita sudah tahu cara menyimpan angka, teks, dan logika benar/salah menggunakan variabel dan konstanta. Ransel kita sudah terisi!
 
 Tapi, apa gunanya bahan baku jika hanya disimpan di dalam ransel? Seorang petualang sejati harus bisa mengolahnya untuk bertahan hidup. Hari ini, kita akan belajar cara 'meracik' bahan-bahan tersebut. Kita akan memberikan 'otak' pada program kita agar ia bisa berpikir, membandingkan kondisi, dan memilih jalan yang harus diambil.
 
 Petualangan kita hari ini akan dibagi menjadi dua tahap utama:
 
-1.  **Mengolah Data:** Kita akan mulai dengan **operasi** dasar—bagaimana cara menjumlahkan angka, membandingkan dua nilai, dan menggabungkan beberapa kondisi logika.
+1.  **Mengolah Data:** Kita akan mulai dengan **operasi** dasar: bagaimana cara menjumlahkan angka, membandingkan dua nilai, dan menggabungkan beberapa kondisi logika.
 2.  **Membuat Keputusan:** Setelah itu, kita akan masuk ke inti dari 'otak' program: **percabangan**. Kita akan belajar menggunakan `if-else` untuk menghadapi satu pilihan dan `switch` untuk memilih dari banyak kemungkinan.
 
 Pegang erat logikamu, karena kita akan mulai membuat program yang jauh lebih pintar dari sekadar barisan perintah. Mari kita berikan 'nyawa' pada kode kita!

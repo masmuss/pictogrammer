@@ -1,5 +1,5 @@
 ---
-title: "Becoming Gopher: Konkurensi #3 — Menjadi Konduktor: Mengatur Banyak Channel dengan `select`"
+title: "Becoming Gopher: Konkurensi #3: Menjadi Konduktor: Mengatur Banyak Channel dengan `select`"
 description: "Bagaimana cara menangani banyak channel sekaligus? Pelajari `select`, switch-case versi channel di Go, untuk mengelola timeout, operasi non-blocking, dan pola worker pool."
 date: 27 August 2025
 tags: ["tech", "golang", "concurrency", "goroutine"]
@@ -166,7 +166,7 @@ Pola ini sangat efisien untuk membatasi jumlah pekerjaan yang berjalan bersamaan
 
 ## Petualangan Berlanjut
 
-Kita tidak hanya bisa berkomunikasi, tapi kita sudah bisa menjadi 'konduktor' yang mengatur alur komunikasi dari banyak `goroutine` secara elegan. Dengan `select`, kita bisa menangani _timeout_, melakukan operasi _non-blocking_, dan membangun pola-pola konkurensi yang kompleks seperti _Worker Pool_.
+Kita sudah bisa berkomunikasi dan menjadi 'konduktor' yang mengatur alur komunikasi dari banyak `goroutine` secara elegan. Dengan `select`, kita bisa menangani _timeout_, melakukan operasi _non-blocking_, dan membangun pola-pola konkurensi yang kompleks seperti _Worker Pool_.
 
 Sejauh ini, kita selalu mengikuti filosofi Go: berkomunikasi dengan mengirim pesan. Tapi, ada kalanya kita terpaksa harus berbagi memori secara langsung, terutama saat performa sangat kritikal.
 

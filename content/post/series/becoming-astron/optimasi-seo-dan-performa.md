@@ -1,5 +1,5 @@
 ---
-title: "Becoming Astron #9 — Optimasi SEO dan Performa: Cepat Sejak Lahir"
+title: "Becoming Astron #9: Optimasi SEO dan Performa: Cepat Sejak Lahir"
 description: "Astro membuat website cepat bukan sebagai fitur tambahan, tapi sebagai bawaan. Mari bahas bagaimana SEO dan performa bekerja secara otomatis di Astro."
 date: 11 January 2026
 tags: ["astro", "tech"]

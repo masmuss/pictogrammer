@@ -1,5 +1,5 @@
 ---
-title: "Becoming Gopher: Deep Dive #3 — Reflection & Struct Tags: Membedah Isi Go"
+title: "Becoming Gopher: Deep Dive #3: Reflection & Struct Tags: Membedah Isi Go"
 description: "Pernah penasaran bagaimana library JSON di Go bisa tahu nama field di struct kita? Mari masuk ke dunia Reflection untuk memahami cara Go melihat dirinya sendiri saat runtime."
 date: 21 January 2026
 tags: ["tech", "golang", "reflection"]
@@ -72,7 +72,7 @@ Reflection adalah alat yang sangat kuat, tapi juga berbahaya. Ada dua alasan uta
 
 ## Kesimpulan
 
-Reflection memberikan Go fleksibilitas yang luar biasa di balik dinding sistem tipenya yang ketat. Struct Tags adalah contoh nyata bagaimana reflection mempermudah hidup kita sehari-hari.
+Reflection memberikan Go fleksibilitas besar di balik dinding sistem tipenya yang ketat. Struct Tags adalah contoh nyata bagaimana reflection mempermudah hidup kita sehari-hari.
 
 Namun ingat pepatah lama Gopher: _"Clear is better than clever. Reflection is never clear."_
 

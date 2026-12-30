@@ -1,5 +1,5 @@
 ---
-title: "Becoming Astron #14 — Island Architecture in Action: Memberi Nyawa Secara Selektif"
+title: "Becoming Astron #14: Island Architecture in Action: Memberi Nyawa Secara Selektif"
 description: "Pernah merasa sayang harus mengirim 1MB JavaScript hanya untuk satu tombol dropdown? Di Astro, kita memberikan JavaScript hanya untuk bagian yang butuh saja."
 date: 12 May 2026
 tags: ["astro", "tech"]

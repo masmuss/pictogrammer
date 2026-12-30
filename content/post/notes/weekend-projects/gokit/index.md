@@ -14,7 +14,7 @@ tags: ["tech", "golang", "devlog", "backend", "open-source"]
 
 ---
 
-Di tempatku bekerja sekarang — sebuah platform teknologi pendidikan — penggunanya makin membludak. Sebelumnya kami pakai Laravel, dan meski sudah di-tuning habis-habisan, ternyata masih kewalahan nanganin traffic. Akhirnya tim mutusin buat pelan-pelan rewrite service ke Golang.
+Di tempatku bekerja sekarang, sebuah platform teknologi pendidikan, penggunanya makin membludak. Sebelumnya kami pakai Laravel, dan meski sudah di-tuning habis-habisan, ternyata masih kewalahan nanganin traffic. Akhirnya tim mutusin buat pelan-pelan rewrite service ke Golang.
 
 Aku sendiri baru belajar Go sekitar 6 bulanan karena kebutuhan transisi ini. Seru sih, tapi jujur PR banget di awal pas urusan setup struktur folder, wiring dependency, sampe mikirin arsitektur yang pas buat tim.
 
@@ -24,7 +24,7 @@ Daripada tiap mulai service baru harus setup manual dari nol terus, akhir pekan 
 
 Sebelum bikin Gokit, aku sempat riset beberapa starter kit Go yang populer. Masalahnya:
 
-1. **Terlalu kompleks buat tim kecil**: Banyak starter kit yang udah include message broker, workflow engine, gRPC, GraphQL — keren buat portfolio tapi bikin codebase jadi berat buat API REST sederhana.
+1. **Terlalu kompleks buat tim kecil**: Banyak starter kit yang udah include message broker, workflow engine, gRPC, GraphQL, keren buat portfolio tapi bikin codebase jadi berat buat API REST sederhana.
 2. **Arsitektur over-engineered**: Hexagonal architecture dengan 7 file untuk 1 fitur CRUD. Untuk tim yang baru transisi ke Go, ini terlalu banyak _cognitive load_.
 3. **Ga ada yang pas**: Beberapa terlalu minimal (cuma scaffold kosong), beberapa terlalu opinionated (framework-specific). Butuh yang middle-ground: cukup lengkap buat production, tapi cukup sederhana buat dipahami dalam sejam.
 
@@ -79,11 +79,11 @@ fx.New(
 
 Beberapa pertimbangan kenapa pilih Fx dibanding wiring manual:
 
-1. **Lifecycle hooks**: `OnStart` / `OnStop` — DB automigrate pas startup, graceful shutdown pas SIGTERM. Ga perlu manage goroutine manual.
+1. **Lifecycle hooks**: `OnStart` / `OnStop`: DB automigrate pas startup, graceful shutdown pas SIGTERM. Ga perlu manage goroutine manual.
 2. **Module tree**: `fx.Module` bikin tiap package deklarasi dependensinya sendiri. Nambah modul baru tinggal register `fx.Module`-nya.
 3. **Sudah battle-tested**: Dipake di production sama Uber sendiri dan banyak proyek Go skala besar.
 
-Plus, ada bonus keren: dependency graph visualization lewat `go run cmd/server/main.go viz` — bisa liat _visual_ siapa dependensi siapa, berguna banget buat onboarding developer baru.
+Plus, ada bonus keren: dependency graph visualization lewat `go run cmd/server/main.go viz`, bisa liat _visual_ siapa dependensi siapa, berguna banget buat onboarding developer baru.
 
 ## Database: Ent + Atlas Versioned Migration
 
@@ -100,7 +100,7 @@ func (User) Fields() []ent.Field {
 }
 ```
 
-Ent generate kode Go-nya sendiri — semua query jadi type-safe. Ga mungkin typo nama kolom, ga mungkin salah tipe data pas query. Buat tim yang masih belajar Go, safety net ini penting banget.
+Ent generate kode Go-nya sendiri, semua query jadi type-safe. Ga mungkin typo nama kolom, ga mungkin salah tipe data pas query. Buat tim yang masih belajar Go, safety net ini penting banget.
 
 ### Versioned Migration dengan Atlas
 
@@ -116,24 +116,24 @@ task db:diff name=tambah_kolom_avatar
 task db:migrate
 ```
 
-Ini workflow yang sengaja _eksplisit_. File SQL migration di-commit ke repo, jadi semua environment punya history migration yang sama. Di production, ini critical — ga boleh ada "eh bentar, gue lupa migrate di staging."
+Ini workflow yang sengaja _eksplisit_. File SQL migration di-commit ke repo, jadi semua environment punya history migration yang sama. Di production, ini critical, ga boleh ada "eh bentar, gue lupa migrate di staging."
 
 ## Fitur Auth yang Solid
 
 Dari awal aku pengen modul auth ini jadi referensi buat modul-modul lain. Jadinya aku bikin cukup lengkap:
 
-- **Register + Login** — dengan JWT access token dan bcrypt password hashing
-- **Change password** — verifikasi password lama dulu
-- **Organization scoping** — user hanya bisa lihat profil di organisasinya sendiri, `organization_id` di-embed di JWT claims
-- **Personal & organizational accounts** — satu user bisa punya akun personal sekaligus tergabung di beberapa organisasi
-- **Status check** — user banned/inactive ditolak login
-- **Security middleware** — CORS, secure headers, rate limiting global
+- **Register + Login**: dengan JWT access token dan bcrypt password hashing
+- **Change password**: verifikasi password lama dulu
+- **Organization scoping**: user hanya bisa lihat profil di organisasinya sendiri, `organization_id` di-embed di JWT claims
+- **Personal & organizational accounts**: satu user bisa punya akun personal sekaligus tergabung di beberapa organisasi
+- **Status check**: user banned/inactive ditolak login
+- **Security middleware**: CORS, secure headers, rate limiting global
 
 Semua endpoint udah punya validasi input, error message yang terstruktur (pakai standardized error system), dan unit test coverage untuk service + handler layer dengan mockery.
 
 ## OpenAPI Docs dengan Swaggo
 
-Dokumentasi API pakai swaggo — nambahin annotation di comment handler:
+Dokumentasi API pakai swaggo: nambahin annotation di comment handler:
 
 ```go
 // @Summary Login user
@@ -152,12 +152,12 @@ Buka `/swagger/index.html` langsung dapet Swagger UI. Buat tim frontend yang but
 
 Selain auth, aku juga setup beberapa fondasi yang kepake di banyak modul:
 
-- **Redis caching** — `internal/platform/redis/` dengan connection pooling, siap dipake buat rate limiting atau cache
-- **In-memory event bus** — `internal/shared/eventbus/` untuk komunikasi antar modul secara loose-coupled
-- **Standardized error system** — `internal/shared/apperr/` dengan error code, HTTP status mapping, dan validasi input
-- **Fail-fast config** — validasi semua environment variable pas startup, aplikasi ga mau jalan kalau ada config yang missing
+- **Redis caching**: `internal/platform/redis/` dengan connection pooling, siap dipake buat rate limiting atau cache
+- **In-memory event bus**: `internal/shared/eventbus/` untuk komunikasi antar modul secara loose-coupled
+- **Standardized error system**: `internal/shared/apperr/` dengan error code, HTTP status mapping, dan validasi input
+- **Fail-fast config**: validasi semua environment variable pas startup, aplikasi ga mau jalan kalau ada config yang missing
 
-Semua komponen ini udah terintegrasi lewat Fx module system — tinggal tambahin ke `fx.New(...)` di `main.go`.
+Semua komponen ini udah terintegrasi lewat Fx module system, tinggal tambahin ke `fx.New(...)` di `main.go`.
 
 ## Setup Lokal dalam 3 Langkah
 

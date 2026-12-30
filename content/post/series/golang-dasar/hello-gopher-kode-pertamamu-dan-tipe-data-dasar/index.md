@@ -1,5 +1,5 @@
 ---
-title: "Becoming Gopher #2 — Hello, Gopher! Kode Pertamamu dan Tipe Data Dasar"
+title: "Becoming Gopher #2: Hello, Gopher! Kode Pertamamu dan Tipe Data Dasar"
 description: 'Kita akan membuat program "Hello, World!" dan menyelami konsep paling fundamental: tipe data dasar, variabel, dan konstanta.'
 date: 2 August 2025
 tags: ["tech", "golang"]
@@ -101,7 +101,7 @@ Di dalam Golang, ada dua tipe data number:
 - integer (bilangan bulat)
 - floating point (bilangan desimal)
 
-Meskipun integer adalah adalah bilangan bulat, tapi dibagi lagi menjadi beberapa tipe data lagi lebih spesifik seperti di tabel dibawah.
+Meskipun integer adalah bilangan bulat, tapi dibagi lagi menjadi beberapa tipe data lagi lebih spesifik seperti di tabel dibawah.
 
 | Tipe Data | Nilai Minimum        | Nilai Maksimum      |
 | --------- | -------------------- | ------------------- |
@@ -156,7 +156,7 @@ Tipe data boolean adalah tipe data yang hanya memiliki dua nilai, yaitu **benar*
 
 ### String
 
-String adalah tipe data kumpulan tipe data kumpulan karakter, mulai dari kosong hingga lebih dari 1. Jumlah karakter dalam string mulai dari 0 hingga tak terhingga. Tipe data string di Golang menggunakan keyword `string`. Cara membuat string adalah dengan menggunakan tanda petik dua (`”hello world!”`).
+String adalah tipe data kumpulan karakter, mulai dari kosong hingga lebih dari 1. Jumlah karakter dalam string mulai dari 0 hingga tak terhingga. Tipe data string di Golang menggunakan keyword `string`. Cara membuat string adalah dengan menggunakan tanda petik dua (`”hello world!”`).
 
 Ada beberapa operasi yang bisa dilakukan pada tipe data `string`:
 
@@ -277,7 +277,7 @@ Meskipun di belakang layar `NoKTP` dan `Email` adalah `string`, penggunaan _type
 
 ## Petualangan Hari Ini Selesai!
 
-Wow, selamat! Kamu sudah melewati salah satu bagian terpenting dalam perjalanan "Becoming Gopher". Hari ini kita tidak hanya berhasil membuat program Go pertama kita, tapi juga sudah berkenalan dengan cara Go melihat dan menyimpan berbagai jenis data.
+Wow, selamat! Kamu sudah melewati salah satu bagian terpenting dalam perjalanan "Becoming Gopher". Hari ini kita sudah membuat program Go pertama dan berkenalan dengan cara Go melihat serta menyimpan berbagai jenis data.
 
 Secara singkat, kita sudah belajar:
 

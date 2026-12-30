@@ -10,10 +10,10 @@ tags: ["tech", "astro", "devlog", "digital-garden"]
 
 **tl;dr**
 
-- **Latar belakang**: Frustrasi pakai Starlight — terlalu berat untuk sekadar nyimpen coretan pikiran.
+- **Latar belakang**: Frustrasi pakai Starlight: terlalu berat untuk sekadar nyimpen coretan pikiran.
 - **Veka**: Digital garden berbasis Astro dengan navigasi otomatis, wiki-link ala Obsidian, dan Pagefind search.
 - **Filosofi**: Buang semua yang bikin ribet. Konten tumbuh dari `seedling` → `budding` → `evergreen`.
-- **Coba langsung**: `npx degit masmuss/veka my-digital-garden` — selesai dalam 10 detik.
+- **Coba langsung**: `npx degit masmuss/veka my-digital-garden`, selesai dalam 10 detik.
 
 ---
 
@@ -23,11 +23,11 @@ Insting pertamaku sebagai _developer_ di ekosistem Astro jelas langsung tertuju 
 
 Tapi, setelah lima belas menit ngutak-ngatik konfigurasi rute di `astro.config.mjs` dan ngeliat tumpukan komponen bawaan yang di-_generate_, aku stop ngetik. Rasanya ada yang salah. Pakai Starlight cuma buat nyimpen coretan pikiran tuh ibarat nyewa kontainer cuma buat mindahin sekardus buku catatan.
 
-Itu _overkill_. Terlalu berisik. Terlalu banyak aturan buat sesuatu yang sifatnya organik.
+Itu _overkill_, terlalu berisik, dan terlalu banyak aturan buat sesuatu yang sifatnya organik.
 
-Aku kan nggak lagi nulis dokumentasi resmi buat API publik. Aku cuma nyari tempat buat **mikir**. Sebuah _digital garden_.
+Aku kan nggak lagi nulis dokumentasi resmi buat API publik. Aku cuma nyari tempat buat **mikir**, sebuah _digital garden_.
 
-Karena nggak nemu _template_ yang benar-benar pas—yang nggak penuh sama _bloatware_ UI atau _runtime_ JavaScript yang berat—akhirnya akhir pekan kemarin aku abisin buat ngebangun sendiri.
+Karena nggak nemu _template_ yang benar-benar pas (yang nggak penuh sama _bloatware_ UI atau _runtime_ JavaScript yang berat), akhirnya akhir pekan kemarin aku abisin buat ngebangun sendiri.
 
 Aku kasih nama **Veka**.
 

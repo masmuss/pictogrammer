@@ -10,14 +10,14 @@ tags: ["reflection", "growth"]
 
 "Who am I?"
 
-Pertanyaan ini muncul di saat-saat yang tidak direncanakan. Bukan ketika aku sedang merenung dengan secangkir kopi dan jurnal di tangan — tapi ketika aku sendirian di kamar kos, jam satu pagi, menatap langit-langit tanpa benar-benar melihat apa-apa.
+Pertanyaan ini muncul di saat-saat yang tidak direncanakan. Bukan ketika aku sedang merenung dengan secangkir kopi dan jurnal di tangan, tapi ketika aku sendirian di kamar kos, jam satu pagi, menatap langit-langit tanpa benar-benar melihat apa-apa.
 
-Aku tidak tahu sejak kapan pertanyaan ini mulai mengganggu. Mungkin sejak semester akhir. Mungkin sejak pertemanan mulai renggang dan aku tidak lagi yakin siapa yang benar-benar peduli. Mungkin sejak aku sadar bahwa semua label yang kusandang — mahasiswa, anak, teman — tidak benar-benar menjelaskan siapa aku.
+Aku tidak tahu sejak kapan pertanyaan ini mulai mengganggu. Mungkin sejak semester akhir. Mungkin sejak pertemanan mulai renggang dan aku tidak lagi yakin siapa yang benar-benar peduli. Mungkin sejak aku sadar bahwa semua label yang kusandang (mahasiswa, anak, teman) tidak benar-benar menjelaskan siapa aku.
 
 Aku menghabiskan banyak waktu mencoba memahami orang lain. Mendengarkan cerita mereka, membaca postingan mereka, menebak apa yang mereka pikirkan. Tapi entah kenapa aku jarang melakukan hal yang sama untuk diriku sendiri. Seperti ada ruangan di dalam kepala yang sengaja kukunci karena takut isinya mengecewakan.
 
 Dan sekarang aku mulai membukanya. Pelan-pelan.
 
-Aku belum bisa menjawab pertanyaan itu. Mungkin tidak akan bisa dalam waktu dekat. Tapi aku mulai menikmati prosesnya — mencari, mencoba, kadang tersesat, kadang menemukan sesuatu yang tidak kuduga. Ini bukan tentang menemukan satu jawaban yang rapi dan final. Mungkin ini tentang berdamai dengan kenyataan bahwa jawabannya akan terus berubah — dan itu bagian dari hidup.
+Aku belum bisa menjawab pertanyaan itu. Mungkin tidak akan bisa dalam waktu dekat. Tapi aku mulai menikmati prosesnya: mencari, mencoba, kadang tersesat, kadang menemukan sesuatu yang tidak kuduga. Ini bukan tentang menemukan satu jawaban yang rapi dan final. Mungkin ini tentang berdamai dengan kenyataan bahwa jawabannya akan terus berubah, dan itu bagian dari hidup.
 
 Aku belum tahu siapa aku. Tapi setidaknya sekarang aku tidak takut untuk mencari tahu.

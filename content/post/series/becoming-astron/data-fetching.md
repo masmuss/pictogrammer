@@ -1,5 +1,5 @@
 ---
-title: "Becoming Astron #15 — Data Fetching: Menghubungkan Website ke Dunia Luar"
+title: "Becoming Astron #15: Data Fetching: Menghubungkan Website ke Dunia Luar"
 description: "Sebuah website konten seringkali butuh data dari API eksternal. Mari belajar bagaimana Astro mengambil data dengan sangat efisien menggunakan Top-level Await."
 date: 13 May 2026
 tags: ["astro", "tech"]

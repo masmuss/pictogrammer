@@ -1,5 +1,5 @@
 ---
-title: "Becoming Gopher #1 — From Zero: Menyiapkan Arena Ngoding Go"
+title: "Becoming Gopher #1: From Zero: Menyiapkan Arena Ngoding Go"
 description: Sebelum menulis baris kode pertama, ada beberapa persiapan penting. Di bagian ini, kita akan mengunduh Go, memasang code editor Visual Studio Code beserta ekstensinya, dan membuat modul Go pertama kita. Anggap ini sebagai pemanasan sebelum petualangan dimulai!
 date: 1 August 2025
 tags: ["tech", "golang"]
@@ -7,7 +7,7 @@ tags: ["tech", "golang"]
 
 Pernahkah kamu ingin membangun aplikasi backend yang super cepat seperti yang digunakan Gojek atau Tokopedia? Atau mungkin kamu sedang mencari bahasa pemrograman pertamamu yang simpel tapi sangat powerful? Jika iya, kamu datang ke tempat yang tepat.
 
-Go, atau Golang, adalah bahasa yang dikembangkan oleh Google untuk menjawab kebutuhan software modern. Dengan sintaksnya yang bersih, performa yang luar biasa, dan kemampuannya dalam menangani banyak proses sekaligus (konkurensi), Go menjadi pilihan utama untuk membangun API, microservices, dan berbagai layanan backend lainnya.
+Go, atau Golang, adalah bahasa yang dikembangkan oleh Google untuk menjawab kebutuhan software modern. Dengan sintaksnya yang bersih, performa yang tinggi, dan kemampuannya dalam menangani banyak proses sekaligus (konkurensi), Go menjadi pilihan utama untuk membangun API, microservices, dan berbagai layanan backend lainnya.
 
 Di seri blog **Becoming Gopher** ini, saya akan mengajak kamu untuk belajar Go dari nol, langkah demi langkah. Kita akan mulai dari hal paling dasar seperti instalasi, hingga akhirnya membuat sebuah proyek mini. Seri ini dirancang untuk pemula absolut, jadi jangan khawatir jika kamu belum pernah ngoding sebelumnya!
 

@@ -1,5 +1,5 @@
 ---
-title: "Becoming Gopher #8 — Membongkar Misteri Pointer di Go (Tanpa Pusing!)"
+title: "Becoming Gopher #8: Membongkar Misteri Pointer di Go (Tanpa Pusing!)"
 description: "Pointer sering dianggap momok, padahal sangat berguna! Pelajari apa itu pointer, mengapa ia penting untuk efisiensi, dan cara menggunakannya di Go dengan mudah."
 date: 8 August 2025
 tags: ["tech", "golang"]
@@ -7,7 +7,7 @@ tags: ["tech", "golang"]
 
 Selamat datang kembali di petualangan **Becoming Gopher**! Di [babak sebelumnya](./membuat-tipe-data-sendiri-struct-method-dan-interface), kita sudah berhasil menjadi desainer handal dengan menciptakan tipe data kita sendiri menggunakan `struct`, `method`, dan `interface`.
 
-Hari ini, kita akan menghadapi salah satu topik yang paling sering dianggap 'momok' bagi para programmer pemula: **Pointer**. Namanya terdengar teknis dan rumit, tapi jangan khawatir! Pointer sebenarnya adalah konsep yang sederhana dengan manfaat yang luar biasa besar.
+Hari ini, kita akan menghadapi salah satu topik yang paling sering dianggap 'momok' bagi para programmer pemula: **Pointer**. Namanya terdengar teknis dan rumit, tapi jangan khawatir! Pointer sebenarnya adalah konsep yang sederhana dengan manfaat yang besar.
 
 Bayangkan pointer seperti **alamat rumah**. Daripada memberikan seluruh rumah (menyalin data besar), kita cukup memberikan secarik kertas berisi alamatnya. Lebih cepat, lebih efisien, dan jika kita mau, kita bisa menyuruh seseorang (sebuah fungsi) untuk mengubah cat rumah asli berdasarkan alamat tersebut.
 
@@ -114,7 +114,7 @@ Bagi pemula, `*` bisa membingungkan karena punya dua makna tergantung konteks:
 1. **Sebagai Penanda Tipe:** Saat di deklarasi, `*TipeData` (misal: `*int`) berarti "sebuah pointer yang menunjuk ke tipe data tersebut".
 2. **Sebagai Operator Dereference**: Saat digunakan pada variabel, `*namaPointer` berarti "akses nilai yang ada di alamat yang ditunjuk".
 
-Membedakan dua konteks ini adalah kunci utama memahami pointer.
+Membedakan dua konteks ini penting untuk memahami pointer.
 :::
 
 ## Cara Lain Membuat Pointer: `new()`

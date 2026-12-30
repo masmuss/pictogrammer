@@ -12,13 +12,13 @@ Dulu aku pikir kalau aku cukup menginginkan sesuatu, aku pasti bisa.
 
 Ternyata tidak.
 
-Ada hal-hal yang tidak terjadi bukan karena aku kurang berusaha. Bukan karena aku tidak cukup pantas. Tapi karena memang tidak semua keinginan harus — atau bisa — jadi kenyataan. Dan menerima itu lebih sulit daripada berusaha.
+Ada hal-hal yang tidak terjadi bukan karena aku kurang berusaha. Bukan karena aku tidak cukup pantas. Tapi karena memang tidak semua keinginan harus (atau bisa) jadi kenyataan. Dan menerima itu lebih sulit daripada berusaha.
 
-Aku ingat beberapa target yang kubuat awal tahun ini. Beberapa tercapai, tapi lebih banyak yang tidak. Di antaranya ada yang gagal karena aku malas. Tapi ada juga yang gagal meskipun aku sudah melakukan semua yang kubisa — dan itu lebih menyakitkan. Karena kalau gagal karena malas, setidaknya aku tahu penyebabnya. Kalau gagal setelah berusaha keras, yang tersisa cuma pertanyaan: "Apa yang kurang?"
+Aku ingat beberapa target yang kubuat awal tahun ini. Beberapa tercapai, tapi lebih banyak yang tidak. Di antaranya ada yang gagal karena aku malas. Tapi ada juga yang gagal meskipun aku sudah melakukan semua yang kubisa, dan itu lebih menyakitkan. Karena kalau gagal karena malas, setidaknya aku tahu penyebabnya. Kalau gagal setelah berusaha keras, yang tersisa cuma pertanyaan: "Apa yang kurang?"
 
 Tidak ada jawabannya. Atau lebih tepatnya, jawabannya ada tapi tidak enak didengar: kadang usaha saja tidak cukup. Kadang kita butuh waktu yang lebih tepat, koneksi yang lebih pas, atau sekadar keberuntungan yang tidak bisa direncanakan.
 
-Ini bukan berarti kita harus berhenti berusaha. Tapi mungkin kita perlu berhenti menganggap bahwa hasil selalu sebanding dengan usaha — karena hidup tidak bekerja seperti rumus matematika.
+Ini bukan berarti kita harus berhenti berusaha. Tapi mungkin kita perlu berhenti menganggap bahwa hasil selalu sebanding dengan usaha, karena hidup tidak bekerja seperti rumus matematika.
 
 Beberapa keinginan akan tetap jadi keinginan. Dan tidak apa-apa. Mungkin bukan sekarang waktunya. Mungkin bukan ini jalannya. Mungkin nanti, dalam bentuk yang berbeda, sesuatu yang lebih baik akan datang.
 

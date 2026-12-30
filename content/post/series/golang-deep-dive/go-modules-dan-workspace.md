@@ -1,11 +1,11 @@
 ---
-title: "Becoming Gopher: Deep Dive #4 — Manajemen Proyek Besar: Go Modules & Workspace"
+title: "Becoming Gopher: Deep Dive #4: Manajemen Proyek Besar: Go Modules & Workspace"
 description: "Mengelola satu proyek Go mungkin mudah. Tapi bagaimana jika kamu punya banyak modul yang saling bergantung? Mari pelajari teknik manajemen dependency tingkat lanjut."
 date: 22 January 2026
 tags: ["tech", "golang", "productivity"]
 ---
 
-Saat kita pertama kali belajar Go, kita cukup menjalankan `go mod init` dan segalanya berjalan lancar. Namun, seiring bertambahnya skala proyek—misalnya saat kamu membangun monorepo atau library yang saling bergantung—manajemen modul bisa menjadi tantangan tersendiri.
+Saat kita pertama kali belajar Go, kita cukup menjalankan `go mod init` dan segalanya berjalan lancar. Namun, seiring bertambahnya skala proyek (misalnya saat kamu membangun monorepo atau library yang saling bergantung), manajemen modul bisa menjadi tantangan tersendiri.
 
 Kali ini kita akan membahas teknik profesional untuk mengelola proyek Go berskala besar.
 
