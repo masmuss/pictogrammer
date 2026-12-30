@@ -1,5 +1,5 @@
 ---
-title: "Becoming Astron #6 — Island Architecture: Kapan Perlu, Kapan Tidak"
+title: "Becoming Astron #6: Island Architecture: Kapan Perlu, Kapan Tidak"
 description: "Island Architecture terdengar rumit, tapi idenya sederhana: hidupkan hanya bagian yang perlu. Di tulisan ini, kita bahas kapan island dibutuhkan, dan kapan justru berlebihan."
 date: 8 January 2026
 tags: ["astro", "tech"]
@@ -93,7 +93,7 @@ Island Architecture bukan tentang kecanggihan. Ia tentang proporsi.
 
 Tidak semua bagian website perlu interaksi. Tidak semua masalah perlu JavaScript.
 
-Dan Astro memberi kita kebebasan untuk menentukan itu—tanpa rasa bersalah.
+Dan Astro memberi kita kebebasan untuk menentukan itu, tanpa rasa bersalah.
 
 Dengan ini, **Bagian 1: Fondasi** dari series _Becoming Astron_ masih berlanjut. Kita sudah paham "Kenapa" Astro ada, sekarang kita akan mulai masuk ke "Bagaimana" ia bekerja secara fundamental.
 

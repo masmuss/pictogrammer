@@ -1,13 +1,13 @@
 ---
-title: "Becoming Astron #5 — Memulai Project Astro Pertama"
-description: "Memulai project Astro terasa lebih sederhana dari yang dibayangkan. Tidak banyak konfigurasi, tidak banyak asumsi—cukup mulai, lalu berkembang pelan-pelan."
+title: "Becoming Astron #5: Memulai Project Astro Pertama"
+description: "Memulai project Astro terasa lebih sederhana dari yang dibayangkan. Tidak banyak konfigurasi, tidak banyak asumsi, cukup mulai, lalu berkembang pelan-pelan."
 date: 7 January 2026
 tags: ["astro", "tech"]
 ---
 
 Kalau sejauh ini kita sudah banyak bicara soal _kenapa_ dan _bagaimana cara berpikir Astro_, sekarang saatnya melakukan hal yang paling sederhana: **memulai project-nya**.
 
-Tenang, ini bukan tulisan yang akan melemparmu ke banyak konfigurasi. Anggap saja seperti pertama kali masuk rumah baru—kita lihat-lihat dulu isinya, bukan langsung renovasi.
+Tenang, ini bukan tulisan yang akan melemparmu ke banyak konfigurasi. Anggap saja seperti pertama kali masuk rumah baru: kita lihat-lihat dulu isinya, bukan langsung renovasi.
 
 ## Membuat Project Astro Itu Seperti Mengisi Formulir Singkat
 
@@ -111,6 +111,6 @@ Ini tentang menunjukkan bahwa **memulai Astro itu tidak menakutkan**.
 
 Kalau kamu bisa menulis HTML, kamu sudah punya bekal besar.
 
-Di tulisan berikutnya, kita akan mulai membahas **Island Architecture secara lebih praktis**—bukan teorinya, tapi kapan kamu benar-benar membutuhkannya, dan kapan tidak.
+Di tulisan berikutnya, kita akan mulai membahas **Island Architecture secara lebih praktis**, bukan teorinya, tapi kapan kamu benar-benar membutuhkannya, dan kapan tidak.
 
 Karena tidak semua halaman perlu jadi “hidup”.

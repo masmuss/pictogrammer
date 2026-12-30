@@ -1,5 +1,5 @@
 ---
-title: "Becoming Astron #8 — Bekerja dengan Konten: Markdown dan Collections"
+title: "Becoming Astron #8: Bekerja dengan Konten: Markdown dan Collections"
 description: "Astro sangat mencintai konten. Di tulisan ini, kita bahas bagaimana Astro mengelola Markdown dan Content Collections untuk membuat website berbasis teks yang rapi."
 date: 10 January 2026
 tags: ["astro", "tech"]
@@ -11,7 +11,7 @@ Astro bukan cuma framework yang "bisa" baca Markdown, tapi framework yang diranc
 
 ## Markdown: Warga Kelas Satu
 
-Di banyak framework, menampilkan Markdown butuh library tambahan atau konfigurasi yang ribet. Di Astro, kamu cukup letakkan file `.md` di dalam folder `src/pages`, dan _booom!_—ia otomatis jadi halaman web.
+Di banyak framework, menampilkan Markdown butuh library tambahan atau konfigurasi yang ribet. Di Astro, kamu cukup letakkan file `.md` di dalam folder `src/pages`, dan _booom!_ Ia otomatis jadi halaman web.
 
 Tapi, Astro punya cara yang lebih profesional untuk mengelola konten dalam jumlah banyak: **Content Collections**.
 

@@ -1,5 +1,5 @@
 ---
-title: "Becoming Astron #3 — Astro dan Framework JS Lain: Memilih dengan Sadar"
+title: "Becoming Astron #3: Astro dan Framework JS Lain: Memilih dengan Sadar"
 description: "Astro tidak hadir untuk mengalahkan framework JavaScript lain. Ia hadir untuk mengingatkan: tidak semua website harus menjadi aplikasi. Tulisan ini adalah refleksi tentang memilih alat dengan sadar."
 date: 5 January 2026
 tags: ["astro", "tech"]
@@ -73,7 +73,7 @@ Framework JS sangat masuk akal ketika:
 - state berubah terus-menerus
 - user “mengoperasikan” website, bukan sekadar membacanya
 
-Dashboard, aplikasi internal, real-time system — itu wilayah mereka.
+Dashboard, aplikasi internal, real-time system: itu wilayah mereka.
 
 Dan tidak ada yang salah dengan itu.
 
@@ -86,7 +86,7 @@ Astro terasa tepat ketika:
 - SEO bukan afterthought
 - JavaScript ingin dipakai dengan sadar
 
-Website pribadi, blog, dokumentasi — tempat di mana kesederhanaan justru bernilai.
+Website pribadi, blog, dokumentasi: tempat di mana kesederhanaan justru bernilai.
 
 ## Bukan Tentang Siapa Menang
 
@@ -105,6 +105,6 @@ Astro tidak membuatku merasa “lebih modern”. Ia justru membuatku lebih tenan
 
 Tidak lagi merasa harus menyiapkan segalanya sejak awal. Tidak lagi takut “kurang canggih”.
 
-Karena ternyata, web yang baik bukan yang paling interaktif — tapi yang paling tepat guna.
+Karena ternyata, web yang baik bukan yang paling interaktif, tapi yang paling tepat guna.
 
-Di tulisan berikutnya, aku ingin membahas fitur-fitur utama Astro—bukan sebagai daftar teknis, tapi sebagai lanjutan dari cara berpikir ini: kenapa Astro bekerja seperti ini, dan apa dampaknya bagi kita sebagai developer.
+Di tulisan berikutnya, aku ingin membahas fitur-fitur utama Astro, bukan sebagai daftar teknis, tapi sebagai lanjutan dari cara berpikir ini: kenapa Astro bekerja seperti ini, dan apa dampaknya bagi kita sebagai developer.

@@ -1,6 +1,6 @@
 ---
-title: "Becoming Astron #17 — Kekuatan Integrasi: Memperluas Superpower Astro"
-description: "Astro sangat hebat sendirian, tapi dengan integrasi, ia menjadi tak terkalahkan. Mari bahas ekosistem integrasi Astro yang mempermudah hidup kita."
+title: "Becoming Astron #17: Kekuatan Integrasi: Memperluas Superpower Astro"
+description: "Astro sudah hebat sendirian, dan dengan integrasi ia jadi lebih berguna. Mari bahas ekosistem integrasi Astro yang mempermudah hidup kita."
 date: 15 May 2026
 tags: ["astro", "tech"]
 ---
@@ -151,6 +151,6 @@ Ini adalah lompatan besar dalam _Developer Experience_.
 
 Integrasi adalah cara Astro bilang: fokus ke ide, bukan konfigurasi.
 
-Jangan ragu untuk menjelajahi [Astro Integrations Directory](https://astro.build/integrations/) — ada ribuan tool yang bisa mempercepat development kamu.
+Jangan ragu untuk menjelajahi [Astro Integrations Directory](https://astro.build/integrations/): ada ribuan tool yang bisa mempercepat development kamu.
 
 Selamat membangun.

@@ -1,5 +1,5 @@
 ---
-title: "Becoming Astron #11 — Menguasai Layouts: Mengatur Kerangka Halaman Tanpa Repot"
+title: "Becoming Astron #11: Menguasai Layouts: Mengatur Kerangka Halaman Tanpa Repot"
 description: "Menulis tag <html> dan <head> berulang kali di setiap halaman itu melelahkan. Di tulisan ini, kita belajar cara menggunakan Layout di Astro agar kode kita lebih rapi dan konsisten."
 date: 09 May 2026
 tags: ["astro", "tech"]
@@ -91,6 +91,6 @@ Kamu bahkan bisa membuat Layout di dalam Layout! Misalnya, `BlogPostLayout` yang
 
 ## Apa Selanjutnya?
 
-Sekarang kerangka website kita sudah rapi. Tapi, tampilannya masih sangat polos (HTML murni). Di tulisan berikutnya, kita akan membahas bagaimana memberikan gaya pada website kita dengan **Styling di Astro**—mulai dari Scoped CSS hingga integrasi Tailwind CSS.
+Sekarang kerangka website kita sudah rapi. Tapi, tampilannya masih sangat polos (HTML murni). Di tulisan berikutnya, kita akan membahas bagaimana memberikan gaya pada website kita dengan **Styling di Astro**, mulai dari Scoped CSS hingga integrasi Tailwind CSS.
 
 Siap mempercantik website pertamamu? Sampai jumpa di tulisan berikutnya!

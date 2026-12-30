@@ -14,14 +14,14 @@ Blog ini adalah "Hello, World!"-ku dalam bentuk yang berbeda.
 
 Sudah lama aku ingin punya ruang sendiri untuk menulis. Bukan untuk algoritma, bukan untuk engagement, bukan karena semua orang punya blog. Hanya karena ada hal-hal yang lebih enak disimpan dalam kalimat daripada di kepala. Ide yang muncul jam dua pagi. Pelajaran yang datang terlambat. Cerita yang terlalu pendek untuk diceritakan langsung, tapi terlalu sayang untuk dilupakan.
 
-Aku tidak punya rencana besar untuk blog ini. Tidak ada target posting, tidak ada niche yang kaku, tidak ada jadwal konten. Beberapa tulisan mungkin teknis — soal framework, arsitektur, atau bug yang menghabiskan tiga hari. Beberapa mungkin personal — refleksi, cerita pendek, atau sekadar catatan untuk diri sendiri di masa depan.
+Aku tidak punya rencana besar untuk blog ini. Tidak ada target posting, tidak ada niche yang kaku, tidak ada jadwal konten. Beberapa tulisan mungkin teknis: soal framework, arsitektur, atau bug yang menghabiskan tiga hari. Beberapa mungkin personal: refleksi, cerita pendek, atau sekadar catatan untuk diri sendiri di masa depan.
 
 Dan itu tidak apa-apa.
 
 Aku menulis ini di September 2023, setelah beberapa bulan berkutat dengan kode dan keputusan. Banyak hal terjadi tahun ini yang belum selesai kupahami. Mungkin dengan menulis, aku bisa melihatnya lebih jelas. Atau setidaknya, menerima bahwa tidak semuanya harus jelas sekarang.
 
-Aku pernah menulis sebelumnya — di Blogger, setahun lalu, ikut 30 hari writing challenge. Tapi itu platform pinjaman. Blog ini ruang yang kubangun sendiri, dari nol. Tidak ada template yang kupakai mentah-mentah, tidak ada batasan yang kuikuti karena platform memaksanya.
+Aku pernah menulis sebelumnya (di Blogger, setahun lalu, ikut 30 hari writing challenge). Tapi itu platform pinjaman. Blog ini ruang yang kubangun sendiri, dari nol. Tidak ada template yang kupakai mentah-mentah, tidak ada batasan yang kuikuti karena platform memaksanya.
 
-Kalau kamu membaca ini — entah sekarang, besok, atau bertahun-tahun setelah tulisan ini terbit — anggap saja ini ajakan ngobrol. Bukan ceramah, bukan tutorial, bukan ajaran hidup. Hanya satu orang yang sedang mencoba merapikan pikirannya sendiri, dan kebetulan melakukannya di tempat yang bisa kamu lihat.
+Kalau kamu membaca ini (entah sekarang, besok, atau bertahun-tahun setelah tulisan ini terbit), anggap saja ini ajakan ngobrol. Bukan ceramah, bukan tutorial, bukan ajaran hidup. Hanya satu orang yang sedang mencoba merapikan pikirannya sendiri, dan kebetulan melakukannya di tempat yang bisa kamu lihat.
 
 Selamat datang. Mari kita lihat ke mana ini akan pergi.

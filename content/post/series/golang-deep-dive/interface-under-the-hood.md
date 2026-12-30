@@ -1,5 +1,5 @@
 ---
-title: "Becoming Gopher: Deep Dive #6 — Interface Under the Hood: Di Balik Tirai Abstraksi"
+title: "Becoming Gopher: Deep Dive #6: Interface Under the Hood: Di Balik Tirai Abstraksi"
 description: "Pernah dengar istilah 'Fat Pointers'? Di postingan penutup ini, kita akan membedah bagaimana interface sebenarnya bekerja di level memori dan apa yang membuatnya sangat fleksibel."
 date: 24 January 2026
 tags: ["tech", "golang", "internals"]
@@ -53,6 +53,6 @@ Inilah kenapa terkadang kamu mengecek `if err != nil` dan hasilnya true, padahal
 
 Kamu telah menuntaskan perjalanan mendalam di dunia Go. Dari Generics, Context, hingga jeroan Interface.
 
-Dengan memahami apa yang terjadi di bawah kap mesin, kamu bukan lagi sekadar menulis kode yang "jalan", tapi menulis kode yang kamu mengerti sepenuhnya perilakunya.
+Dengan memahami apa yang terjadi di bawah kap mesin, kamu menulis kode yang "jalan" sekaligus memahami sepenuhnya perilakunya.
 
 Terima kasih telah mengikuti seri **Becoming Gopher**.

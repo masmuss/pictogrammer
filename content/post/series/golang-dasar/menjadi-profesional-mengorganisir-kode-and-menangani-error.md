@@ -1,13 +1,13 @@
 ---
-title: "Becoming Gopher #10 — Menjadi Profesional: Mengorganisir Kode & Menangani Error"
+title: "Becoming Gopher #10: Menjadi Profesional: Mengorganisir Kode & Menangani Error"
 description: "Saatnya naik kelas! Pelajari cara menata proyek dengan package, mengontrol visibilitas, dan menangani error secara elegan dan idiomatis di Go."
 date: 10 August 2025
 tags: ["tech", "golang"]
 ---
 
-Selamat datang kembali di petualangan **Becoming Gopher**! Sejauh ini, kita sudah mengumpulkan semua 'alat' dan 'jurus sakti'—mulai dari `struct`, `interface`, hingga menaklukkan `pointer`. Kita sudah bisa membangun fitur-fitur yang kompleks.
+Selamat datang kembali di petualangan **Becoming Gopher**! Sejauh ini, kita sudah mengumpulkan semua 'alat' dan 'jurus sakti': mulai dari `struct`, `interface`, hingga menaklukkan `pointer`. Kita sudah bisa membangun fitur-fitur yang kompleks.
 
-Tapi, membangun fitur saja tidak cukup. Seorang Gopher profesional tidak hanya menulis kode yang _berjalan_, tapi juga kode yang **bersih**, **terorganisir**, dan **tangguh** saat menghadapi masalah. Inilah yang membedakan proyek main-main dengan aplikasi kelas produksi.
+Tapi, membangun fitur saja tidak cukup. Seorang Gopher profesional menulis kode yang **bersih**, **terorganisir**, dan **tangguh** saat menghadapi masalah. Inilah yang membedakan proyek main-main dengan aplikasi kelas produksi.
 
 Di babak ini, kita akan fokus pada dua pilar profesionalisme dalam Go:
 
@@ -314,7 +314,7 @@ Gunakan `errors.Is()` untuk membandingkan sebuah _error_ dengan variabel _error_
 
 ## Petualangan Hari Ini Selesai!
 
-Kita sudah sampai di penghujung materi inti. Hari ini kita telah mengambil langkah besar dari sekadar _coder_ menjadi _software engineer_. Kita tidak hanya menulis kode, tapi juga memikirkan cara menata dan membuatnya tangguh.
+Kita sudah sampai di penghujung materi inti. Hari ini kita telah mengambil langkah besar dari sekadar _coder_ menjadi _software engineer_. Kita sekarang memikirkan cara menata kode dan membuatnya tangguh.
 
 Singkatnya, kita sudah belajar:
 

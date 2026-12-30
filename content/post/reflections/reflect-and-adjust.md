@@ -10,14 +10,14 @@ tags: ["growth", "reflection"]
 
 Aku benci mengakui kegagalan.
 
-Bukan karena gengsi — meskipun mungkin ada sedikit. Tapi karena setiap kali aku menengok ke belakang, aku hanya melihat hal-hal yang seharusnya bisa kulakukan lebih baik. Proyek yang tidak selesai. Target yang meleset. Keputusan yang ternyata salah.
+Bukan karena gengsi, meskipun mungkin ada sedikit. Tapi karena setiap kali aku menengok ke belakang, aku hanya melihat hal-hal yang seharusnya bisa kulakukan lebih baik. Proyek yang tidak selesai. Target yang meleset. Keputusan yang ternyata salah.
 
 Lebih mudah untuk tidak melihat. Fokus ke depan, anggap yang sudah terjadi biarlah berlalu.
 
-Tapi belakangan aku sadar: kegagalan yang tidak direfleksikan cuma akan terulang dalam bentuk yang berbeda. Masalah yang sama, hanya berganti warna. Aku bisa menghindarinya untuk sementara, tapi cepat atau lambat dia akan muncul lagi — dan kali ini mungkin lebih besar.
+Tapi belakangan aku sadar: kegagalan yang tidak direfleksikan cuma akan terulang dalam bentuk yang berbeda. Masalah yang sama, hanya berganti warna. Aku bisa menghindarinya untuk sementara, tapi cepat atau lambat dia akan muncul lagi, dan kali ini mungkin lebih besar.
 
-Jadi aku mulai mencatat. Bukan jurnal yang rapi dan puitis — lebih mirip daftar kasar: apa yang terjadi, kenapa gagal, apa yang bisa kulakukan beda. Kadang jawabannya sederhana: aku kurang tidur, aku terlalu ambisius, aku tidak minta bantuan. Kadang lebih dalam: aku takut ditolak, jadi aku tidak pernah benar-benar mencoba.
+Jadi aku mulai mencatat. Bukan jurnal yang rapi dan puitis, lebih mirip daftar kasar: apa yang terjadi, kenapa gagal, apa yang bisa kulakukan beda. Kadang jawabannya sederhana: aku kurang tidur, aku terlalu ambisius, aku tidak minta bantuan. Kadang lebih dalam: aku takut ditolak, jadi aku tidak pernah benar-benar mencoba.
 
-Proses ini tidak menyenangkan. Seperti membersihkan luka — perih, tapi perlu. Karena dari situ aku tahu bagian mana yang harus diperbaiki, dan bagian mana yang memang di luar kendaliku.
+Proses ini tidak menyenangkan. Seperti membersihkan luka: perih, tapi perlu. Karena dari situ aku tahu bagian mana yang harus diperbaiki, dan bagian mana yang memang di luar kendaliku.
 
 Aku masih benci mengakui kegagalan. Tapi sekarang aku lebih benci mengulanginya.

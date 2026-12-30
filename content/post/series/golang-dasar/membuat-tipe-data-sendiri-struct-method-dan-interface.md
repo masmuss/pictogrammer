@@ -1,5 +1,5 @@
 ---
-title: "Becoming Gopher #7 — Membuat Tipe Data Sendiri: Struct, Method, dan Interface"
+title: "Becoming Gopher #7: Membuat Tipe Data Sendiri: Struct, Method, dan Interface"
 description: "Naik level dari pengguna menjadi pencipta! Pelajari cara merancang blueprint data dengan Struct, memberinya perilaku dengan Method, dan membuat kontrak dengan Interface."
 date: 7 August 2025
 tags: ["tech", "golang"]
@@ -139,7 +139,7 @@ func main() {
 }
 ```
 
-Dengan `method`, `struct` kita kini tidak hanya menyimpan data, tapi juga tahu bagaimana cara memproses datanya sendiri.
+Dengan `method`, `struct` kita kini menyimpan data sekaligus tahu bagaimana cara memprosesnya sendiri.
 
 ## `Interface`: Kontrak Perilaku Universal
 
@@ -154,7 +154,7 @@ type Printable interface {
 }
 ```
 
-### Implementasi Interface yang Ajaib
+### Implementasi Interface yang Otomatis
 
 Inilah keunikan Go. Sebuah `struct` tidak perlu secara eksplisit bilang, "Hei, saya mengimplementasikan interface Printable!". Cukup dengan **memiliki semua method yang disyaratkan oleh interface tersebut**, maka Go secara otomatis menganggapnya patuh pada kontrak. Ini disebut _implicit interface implementation_.
 

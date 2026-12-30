@@ -1,5 +1,5 @@
 ---
-title: "Becoming Gopher: Deep Dive #2 — Menguasai Context: Pengendali Jarak Jauh Go"
+title: "Becoming Gopher: Deep Dive #2: Menguasai Context: Pengendali Jarak Jauh Go"
 description: "Di dunia backend, request bisa datang dan pergi. Pelajari bagaimana paket context membantu kita mengelola pembatalan, timeout, dan data antar fungsi dengan elegan."
 date: 20 January 2026
 tags: ["tech", "golang", "backend"]

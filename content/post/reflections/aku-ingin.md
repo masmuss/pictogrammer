@@ -16,12 +16,12 @@ Aku scroll. Aku lihat. Aku bandingkan.
 
 Dan setiap kali, aku kalah.
 
-Bukan karena mereka lebih hebat — beberapa iya, beberapa tidak. Tapi karena aku hanya melihat hasil akhir mereka, bukan prosesnya. Aku tidak tahu berapa kali mereka gagal, berapa malam mereka tidak tidur, berapa banyak lamaran yang ditolak sebelum akhirnya diterima.
+Bukan karena mereka lebih hebat (beberapa iya, beberapa tidak). Tapi karena aku hanya melihat hasil akhir mereka, bukan prosesnya. Aku tidak tahu berapa kali mereka gagal, berapa malam mereka tidak tidur, berapa banyak lamaran yang ditolak sebelum akhirnya diterima.
 
-Sosial media tidak menunjukkan itu. Ia hanya menunjukkan potongan terbaik — seperti trailer film yang membuat semua adegan terlihat epik, padahal dua jam penuh juga ada bagian yang membosankan.
+Sosial media tidak menunjukkan itu. Ia hanya menunjukkan potongan terbaik, seperti trailer film yang membuat semua adegan terlihat epik, padahal dua jam penuh juga ada bagian yang membosankan.
 
-Butuh waktu sampai aku sadar bahwa aku tidak perlu mengejar versi hidup orang lain. Bukan karena mimpiku lebih kecil atau lebih besar, tapi karena mimpiku tidak sama. Garis start-nya beda. Rutenya beda. Dan itu bukan kecurangan — itu memang desainnya.
+Butuh waktu sampai aku sadar bahwa aku tidak perlu mengejar versi hidup orang lain. Bukan karena mimpiku lebih kecil atau lebih besar, tapi karena mimpiku tidak sama. Garis start-nya beda. Rutenya beda. Dan itu bukan kecurangan: itu memang desainnya.
 
-Aku masih punya ambisi. Masih ingin banyak hal. Tapi sekarang aku mencoba mengingat satu hal setiap kali tanganku mulai membuka Instagram: yang kutahu dari hidup orang lain cuma yang mereka pilih untuk ditunjukkan. Sisanya — bagian yang berantakan, yang memalukan, yang melelahkan — tidak akan pernah muncul di feed.
+Aku masih punya ambisi. Masih ingin banyak hal. Tapi sekarang aku mencoba mengingat satu hal setiap kali tanganku mulai membuka Instagram: yang kutahu dari hidup orang lain cuma yang mereka pilih untuk ditunjukkan. Sisanya (bagian yang berantakan, yang memalukan, yang melelahkan) tidak akan pernah muncul di feed.
 
-Jadi aku tutup aplikasinya. Aku buka laptop. Dan aku lanjutkan apa yang sedang kukerjakan — apapun itu, seberapa pun kecilnya.
+Jadi aku tutup aplikasinya. Aku buka laptop. Dan aku lanjutkan apa yang sedang kukerjakan, apapun itu, seberapa pun kecilnya.

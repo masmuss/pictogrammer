@@ -1,5 +1,5 @@
 ---
-title: "Becoming Astron #13 — Dynamic Routes: Satu File, Seribu Halaman"
+title: "Becoming Astron #13: Dynamic Routes: Satu File, Seribu Halaman"
 description: "Ingin membuat sistem blog atau katalog produk yang efisien? Mari belajar cara menggunakan Dynamic Routes di Astro untuk mengotomatisasi pembuatan halaman."
 date: 11 May 2026
 tags: ["astro", "tech"]
