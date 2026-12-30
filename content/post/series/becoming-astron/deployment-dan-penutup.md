@@ -75,3 +75,5 @@ Sekarang, setiap kali kamu ingin membangun website, ada pertanyaan yang bisa kam
 Astro tidak membuat segalanya lebih canggih. Ia hanya membuat segalanya lebih ringan, dan kadang itu yang kita butuhkan.
 
 Terima kasih sudah mengikuti seri Becoming Astron dari #1 sampai #16. Sampai jumpa di project-project berikutnya.
+
+Untuk referensi standar Astro yang lebih ringkas, aku kumpulkan di [Astro Development Standards](https://wiki.khoirul.me/wiki/stacks/astro/overview/).

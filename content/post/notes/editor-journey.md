@@ -83,3 +83,5 @@ Sebagian cuma kucoba karena penasaran, terutama yang lagi ramai. Tapi nggak ada 
 Delapan tahun, tiga editor utama. Kalau ditanya mana yang terbaik, aku juga nggak tahu. Tiap fase ternyata butuh editor yang beda. VSCode pas waktu belajar, JetBrains pas kerjaan mulai serius, Zed pas sadar bahwa kecepatan itu fitur.
 
 Buat sekarang, aku nyaman di Zed. Tapi jujur, kalau nanti ada yang lebih baik, bisa jadi aku pindah lagi. Zed masih fase awal dan ekosistemnya masih berkembang. Dan buatku, itu nggak masalah.
+
+Catatan setup dan troubleshooting Zed yang lebih ringkas aku simpan di [wiki pribadiku](https://wiki.khoirul.me/wiki/notes/troubleshooting/editor-zed/).

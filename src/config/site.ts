@@ -36,6 +36,11 @@ const socialLinks: SocialLink[] = [
 		href: "https://www.threads.net/@khoe__rul",
 		icon: "ph:threads-logo",
 	},
+	{
+		text: "Wiki",
+		href: "https://wiki.khoirul.me",
+		icon: "ph:notebook",
+	},
 ];
 
 export const header: Header = {
