@@ -77,4 +77,6 @@ pnpm install && pnpm run dev
 
 Kadang, penemuan paling asyik di akhir pekan itu bukan soal seberapa banyak teknologi canggih yang bisa kita tumpuk di satu repositori, tapi soal seberapa banyak kerumitan yang berani kita buang.
 
+Contoh penerapan Veka yang aku pakai sendiri ada di [wiki pribadiku](https://wiki.khoirul.me).
+
 Selamat ngerajut pikiran. 🌱

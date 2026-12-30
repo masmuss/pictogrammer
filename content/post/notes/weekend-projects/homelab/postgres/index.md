@@ -265,6 +265,8 @@ Kalau kamu hosting buat _paying customers_, stop baca tulisan ini dan bikin inst
 
 Buat kita yang di tengah-tengah: pola satu instance ini bekerja sampai dia nggak bekerja. Kamu bakal tau kapan batasnya tercapai karena bakal ada service spesifik yang protes duluan. Sampai saat itu tiba, nikmatin 1 GB RAM yang balik dan kenyataan bahwa backup script kamu cuma satu.
 
+Prinsip database design yang lebih umum aku catat di [wiki pribadiku](https://wiki.khoirul.me/wiki/architecture/database-design/).
+
 _Full setup, script, dan konfigurasi ada di repositori dibawah. PR dan cerita "ini lho caraku yang beda" selalu ditunggu._
 
 ::github{repo="masmuss/homelab-postgres"}
