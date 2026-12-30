@@ -201,3 +201,5 @@ Kalian tidak perlu memahaminya sekarang, tetapi ketahuilah bahwa konsep inilah y
 Dan dengan itu, seri petualangan **Becoming Gopher** kita sampai pada akhirnya. Kita sudah menempuh perjalanan yang panjang, dari halaman kosong hingga aplikasi yang berfungsi.
 
 Terima kasih sudah mengikuti perjalanan ini dari awal hingga akhir. Semoga seri ini bermanfaat dan bisa menjadi pijakan yang kokoh untuk petualangan Go selanjutnya.
+
+Kalau butuh referensi yang lebih ringkas, standar dan praktik Go yang kupakai sehari-hari aku rapikan di [Go Development Standards](https://wiki.khoirul.me/wiki/stacks/golang/overview/).
