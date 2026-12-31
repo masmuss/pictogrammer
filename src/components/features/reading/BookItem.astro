@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import ExternalLinkIcon from "@/components/common/ExternalLinkIcon.astro";
 import Heading from "@/components/common/Heading.astro";
 import Badge from "@/components/ui/badge/Badge.astro";
 import BookRating from "./BookRating.astro";
@@ -54,14 +55,17 @@ const wrapperProps = book.url
 
 	<div class="flex flex-1 flex-col justify-between gap-2">
 		<div>
-			<Heading
-				as="h3"
-				size="sm"
-				weight="semibold"
-				class="line-clamp-2 leading-tight"
-			>
-				{book.title}
-			</Heading>
+			<div class="flex items-start gap-1.5">
+				<Heading
+					as="h3"
+					size="sm"
+					weight="semibold"
+					class="line-clamp-2 min-w-0 leading-tight"
+				>
+					{book.title}
+				</Heading>
+				{book.url && <ExternalLinkIcon class="ms-0 mt-1 shrink-0" />}
+			</div>
 			<p class="text-muted-foreground mt-1 text-xs">{book.author}</p>
 			{book.dateRead && (
 				<p class="text-muted-foreground mt-0.5 text-[10px] tracking-wider uppercase">

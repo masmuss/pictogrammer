@@ -29,11 +29,25 @@
 		@apply bg-background text-foreground;
 	}
 
-	a.external-link::after {
-		content: "↗";
+	.external-link-icon {
 		display: inline-block;
-		margin-inline-start: 0.125rem;
-		font-size: 0.85em;
-		line-height: 1;
+		width: 0.72em;
+		height: 0.72em;
+		margin-inline-start: 0.18em;
+		vertical-align: 0.02em;
+		background-color: currentColor;
+		opacity: 0.65;
+		-webkit-mask:
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7'/%3E%3Cpath d='M7 7h10v10'/%3E%3C/svg%3E")
+			center / contain no-repeat;
+		mask:
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7'/%3E%3Cpath d='M7 7h10v10'/%3E%3C/svg%3E")
+			center / contain no-repeat;
+		transition: opacity 150ms ease;
+	}
+
+	a:hover .external-link-icon,
+	a:focus-visible .external-link-icon {
+		opacity: 1;
 	}
 }

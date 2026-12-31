@@ -8,7 +8,6 @@ import { defineConfig, fontProviders } from "astro/config";
 import icon from "astro-icon";
 import markdownExport from "astro-md-content-negotiation";
 import pagefind from "astro-pagefind";
-import rehypeExternalLinks from "rehype-external-links";
 import remarkDeflist from "remark-deflist";
 import remarkDirective from "remark-directive";
 import remarkSupersub from "remark-supersub";
@@ -16,6 +15,7 @@ import externalPostRedirectsIntegration, {
 	externalPostPaths,
 } from "./src/integrations/external-post-redirects";
 import { addMarkdownFrontmatter } from "./src/lib/markdown-frontmatter";
+import { rehypeExternalLinks } from "./src/plugins/rehype-external-links";
 import { remarkAdmonitions } from "./src/plugins/remark-admonitions";
 import { remarkGithubCard } from "./src/plugins/remark-github-card";
 import { remarkPele } from "./src/plugins/remark-pele";
@@ -79,13 +79,7 @@ export default defineConfig({
 	markdown: {
 		processor: unified({
 			rehypePlugins: [
-				[
-					rehypeExternalLinks,
-					{
-						rel: ["noreferrer", "noopener"],
-						target: "_blank",
-					},
-				],
+				[rehypeExternalLinks, { siteOrigin: new URL(siteUrl).origin }],
 			],
 			remarkPlugins: [
 				remarkSupersub,

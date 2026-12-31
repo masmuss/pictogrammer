@@ -11,7 +11,6 @@
 		"@tailwindcss/vite",
 		"astro-pagefind",
 		"lodash-es",
-		"rehype-external-links",
 		"remark-deflist",
 		"remark-directive",
 		"remark-supersub"
