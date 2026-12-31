@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import ExternalLinkIcon from "@/components/common/ExternalLinkIcon.astro";
 import Heading from "@/components/common/Heading.astro";
 import SocialLinks from "@/components/common/SocialLinks.astro";
 import Button from "@/components/ui/button/Button.astro";
@@ -29,9 +30,9 @@ const displayBuilding = building.filter(
 	</p>
 
 	{(currentRole || displayBuilding.length > 0) && (
-		<p class="text-muted-foreground text-sm">
+		<p class="text-muted-foreground flex items-center gap-1.5 text-sm">
 			<span
-				class="bg-accent-cta-text mr-2 inline-block size-1.5 rounded-full align-middle"
+				class="bg-accent-cta-text mr-2 inline-block size-1.5 rounded-full align-baseline"
 				aria-hidden="true"
 			/>
 			{currentRole && <span>Now: {currentRole}</span>}
@@ -51,9 +52,7 @@ const displayBuilding = building.filter(
 										{...(item.href.startsWith("http")
 											? { target: "_blank", rel: "noopener noreferrer" }
 											: {})}
-									>
-										{item.name}
-									</a>
+									>{item.name}{item.href.startsWith("http") && <ExternalLinkIcon />}</a>
 								) : (
 									<span class="text-foreground font-medium">{item.name}</span>
 								)}

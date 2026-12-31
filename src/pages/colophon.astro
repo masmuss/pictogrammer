@@ -1,6 +1,7 @@
 ---
 export const prerender = true;
 
+import ExternalLinkIcon from "@/components/common/ExternalLinkIcon.astro";
 import PageHeader from "@/components/common/PageHeader.astro";
 import ToolSection from "@/components/features/tools/ToolSection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -82,9 +83,7 @@ const repoUrl = "https://github.com/masmuss/pictogrammer";
 				class="external-link text-accent-foreground underline underline-offset-4"
 				rel="noreferrer"
 				target="_blank"
-			>
-				Flexoki
-			</a>
+			>Flexoki<ExternalLinkIcon /></a>
 			by Steph Ango.
 		</p>
 	</div>
