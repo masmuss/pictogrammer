@@ -1,3 +1,9 @@
+# [2.15.0](https://github.com/masmuss/pictogrammer/compare/v2.14.0...v2.15.0) (2026-12-31)
+
+### Features
+
+* **links:** add external link icon site-wide ([e6e8fc1](https://github.com/masmuss/pictogrammer/commit/e6e8fc1e4705eccde1652732d8a4cac359688de3))
+
 # [2.14.0](https://github.com/masmuss/pictogrammer/compare/v2.13.0...v2.14.0) (2026-12-30)
 
 ### Features

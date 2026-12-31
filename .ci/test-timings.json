@@ -1,14 +1,14 @@
 {
-	"a11y-interactive.spec.ts": 32.266000000000005,
-	"a11y-mobile.spec.ts": 15.989,
-	"a11y-pages.spec.ts": 46.81900000000002,
-	"blog-filters.spec.ts": 1.353,
-	"blog-post.spec.ts": 5.4670000000000005,
-	"discovery.spec.ts": 0.127,
-	"homepage.spec.ts": 14.924999999999999,
-	"links.spec.ts": 1.464,
-	"markdown.spec.ts": 0.7330000000000001,
-	"seo.spec.ts": 2.8899999999999997,
-	"tools.spec.ts": 0.721,
-	"webmcp.spec.ts": 1.458
+	"a11y-interactive.spec.ts": 22.186,
+	"a11y-mobile.spec.ts": 11.458,
+	"a11y-pages.spec.ts": 37.603,
+	"blog-filters.spec.ts": 0.962,
+	"blog-post.spec.ts": 6.34,
+	"discovery.spec.ts": 0.045000000000000005,
+	"homepage.spec.ts": 10.581,
+	"links.spec.ts": 1.001,
+	"markdown.spec.ts": 0.532,
+	"seo.spec.ts": 1.951,
+	"tools.spec.ts": 0.425,
+	"webmcp.spec.ts": 1.121
 }
